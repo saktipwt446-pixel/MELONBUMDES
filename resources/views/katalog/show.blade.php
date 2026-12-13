@@ -8,7 +8,7 @@
     <title>{{ $melon->nama }} — Melon Golden</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css'])
 </head>
 <body class="min-h-screen bg-page font-sans text-copy antialiased">
@@ -21,7 +21,7 @@
                 <span class="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-gray-200/80 bg-white p-0 shadow-xs">
                     <img class="h-full w-full scale-logo object-contain" src="{{ asset('images/logo-melon-golden.jpeg') }}" alt="Logo Melon Golden">
                 </span>
-                <span class="font-brand text-navbar-brand font-extrabold leading-none tracking-tight text-brand-title">Melon Golden</span>
+                <span class="font-baloo text-navbar-brand font-extrabold leading-none tracking-tight text-brand-title">Melon Golden</span>
             </a>
         </nav>
     </header>
@@ -83,8 +83,8 @@
     <footer class="border-t border-footer-border bg-footer px-6 py-5">
         <div class="mx-auto flex max-w-site flex-col items-center justify-between gap-5 sm:flex-row">
             <div>
-                <strong class="font-normal text-copy">Wisata Melon Golden — BUMDes Berseri</strong>
-                <p class="mt-1 text-xs text-muted">Desa Kebocoran, Kec. Kedungbanteng, Banyumas</p>
+                <strong class="font-sans text-navbar-brand font-medium leading-snug text-forest-700">Wisata Melon Golden — BUMDes Berseri</strong>
+                <p class="mt-1 font-sans text-sm font-normal text-slate-600">Desa Kebocoran, Kec. Kedungbanteng, Banyumas</p>
             </div>
             <p class="text-xs text-muted">2026 BUMDes Berseri Desa Kebocoran</p>
         </div>
