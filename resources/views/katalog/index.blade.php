@@ -77,7 +77,7 @@
                 <article class="flex min-h-17.5 items-center justify-between gap-4 rounded-lg border border-field-border bg-white px-4 py-3">
                         <div>
                             <h3 class="font-display text-sm font-medium text-forest-700">{{ $melon->greenhouse }} — {{ $melon->jenis }}</h3>
-                            <p class="mt-1 text-xs text-muted">{{ $melon->jadwal_panen }} • Brix {{ number_format((float) $melon->brix, 1, ',', '.') }}%</p>
+                            <p class="mt-1 text-xs text-muted">{{ $melon->jadwal_panen?->locale('id')->translatedFormat('d M Y') ?? 'Jadwal belum ditentukan' }} • {{ is_numeric($melon->tingkat_manis) ? 'Brix '.number_format((float) $melon->tingkat_manis, 1, ',', '.').'%' : $melon->tingkat_manis }}</p>
                         </div>
                         <strong class="shrink-0 text-sm font-bold text-muted">{{ $melon->stok_kg }} kg</strong>
                 </article>
@@ -145,14 +145,14 @@
                     @foreach ($melons as $melon)
                     <article class="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-card-border bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
                         <div class="relative h-70 w-full overflow-hidden bg-brand-surface">
-                            <img class="h-full w-full object-cover object-center" src="{{ asset('images/'.$melon->gambar) }}" alt="{{ $melon->nama }} matang di tanaman greenhouse" loading="lazy" decoding="async">
-                            <span class="absolute left-3 top-3 rounded-full bg-product-badge px-3 py-1 text-xs font-medium text-forest-700">{{ $melon->jadwal_panen === 'Dipanen hari ini' ? 'Panen Hari Ini' : 'Stok Siap' }}</span>
+                            <img class="h-full w-full object-cover object-center" src="{{ asset(str_starts_with($melon->gambar, 'images/') ? $melon->gambar : 'images/'.$melon->gambar) }}" alt="{{ $melon->nama }} matang di tanaman greenhouse" loading="lazy" decoding="async">
+                            <span class="absolute left-3 top-3 rounded-full bg-product-badge px-3 py-1 text-xs font-medium text-forest-700">{{ $melon->status }}</span>
                         </div>
                         <div class="flex flex-1 flex-col p-6">
                             <h3 class="font-display text-lg font-bold text-product-title">{{ $melon->nama }}</h3>
                             <p class="mt-2 text-caption leading-5 text-product-muted">{{ $melon->deskripsi }} • Stok: {{ $melon->stok_kg }} kg</p>
                             <div class="mt-auto pt-5">
-                                <p class="mb-3 font-bold text-gold-700"><span class="text-xl">Rp{{ number_format($melon->harga, 0, ',', '.') }}</span> <span class="text-xs font-normal text-product-muted">/ kg</span></p>
+                                <p class="mb-3 font-bold text-gold-700"><span class="text-xl">Rp{{ number_format($melon->harga_per_kg, 0, ',', '.') }}</span> <span class="text-xs font-normal text-product-muted">/ kg</span></p>
                                 <a class="flex w-full items-center justify-center gap-2 rounded-lg bg-forest-700 py-2.5 text-sm font-medium text-white transition hover:bg-forest-900" href="{{ route('melon.show', $melon) }}">
                                     <svg class="size-4 fill-none stroke-current stroke-2" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10s3-4.5 8-4.5S18 10 18 10s-3 4.5-8 4.5S2 10 2 10Z"/><circle cx="10" cy="10" r="2.2"/></svg>
                                     Lihat Produk

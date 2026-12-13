@@ -34,7 +34,7 @@
             </a>
             <article class="mt-6 grid overflow-hidden rounded-2xl border border-card-border bg-white shadow-sm md:grid-cols-2">
                 <div class="relative min-h-72 bg-brand-surface">
-                    <img class="h-full min-h-72 w-full object-cover object-center" src="{{ asset('images/'.$melon->gambar) }}" alt="{{ $melon->nama }} matang di tanaman greenhouse">
+                    <img class="h-full min-h-72 w-full object-cover object-center" src="{{ asset(str_starts_with($melon->gambar, 'images/') ? $melon->gambar : 'images/'.$melon->gambar) }}" alt="{{ $melon->nama }} matang di tanaman greenhouse">
                     <span class="absolute left-4 top-4 rounded-full bg-product-badge px-3 py-1 text-xs font-medium text-forest-700">
                         {{ $melon->stok_kg > 0 ? 'Stok Tersedia' : 'Stok Habis' }}
                     </span>
@@ -44,7 +44,7 @@
                     <h1 class="mt-1 font-display text-2xl font-bold text-product-title">{{ $melon->nama }}</h1>
                     <p class="mt-3 text-sm leading-6 text-product-muted">{{ $melon->deskripsi }}</p>
                     <p class="mt-5 font-bold text-gold-700">
-                        <span class="text-2xl">Rp{{ number_format($melon->harga, 0, ',', '.') }}</span>
+                        <span class="text-2xl">Rp{{ number_format($melon->harga_per_kg, 0, ',', '.') }}</span>
                         <span class="text-xs font-normal text-product-muted">/ kg</span>
                     </p>
 
@@ -56,7 +56,7 @@
                         </div>
                         <div>
                             <dt class="text-muted">Harga per kg</dt>
-                            <dd class="mt-1 font-medium text-copy">Rp{{ number_format($melon->harga, 0, ',', '.') }}</dd>
+                            <dd class="mt-1 font-medium text-copy">Rp{{ number_format($melon->harga_per_kg, 0, ',', '.') }}</dd>
                         </div>
                         <div>
                             <dt class="text-muted">Stok</dt>
@@ -68,11 +68,11 @@
                         </div>
                         <div>
                             <dt class="text-muted">Jadwal panen</dt>
-                            <dd class="mt-1 font-medium text-copy">{{ $melon->jadwal_panen }}</dd>
+                            <dd class="mt-1 font-medium text-copy">{{ $melon->jadwal_panen?->locale('id')->translatedFormat('d M Y') ?? 'Belum ditentukan' }}</dd>
                         </div>
                         <div>
                             <dt class="text-muted">Kadar Brix</dt>
-                            <dd class="mt-1 font-medium text-copy">{{ number_format((float) $melon->brix, 1, ',', '.') }}%</dd>
+                            <dd class="mt-1 font-medium text-copy">{{ is_numeric($melon->tingkat_manis) ? number_format((float) $melon->tingkat_manis, 1, ',', '.').'%' : $melon->tingkat_manis }}</dd>
                         </div>
                     </dl>
                 </div>

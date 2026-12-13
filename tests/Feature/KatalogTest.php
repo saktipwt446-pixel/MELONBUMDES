@@ -23,10 +23,15 @@ class KatalogTest extends TestCase
         $this->golden = $this->createMelon([
             'nama' => 'Melon Golden Aroma',
             'jenis' => 'Golden Aroma',
+            'harga_per_kg' => 37000,
             'harga' => 37000,
             'stok_kg' => 117,
             'greenhouse' => 'Greenhouse 01',
-            'jadwal_panen' => 'Dipanen hari ini',
+            'jadwal_panen' => '2026-12-07',
+            'status' => 'Panen Aktif',
+            'tingkat_manis' => 14.5,
+            'estimasi_berat' => 1.5,
+            'kualitas' => 'Premium',
             'brix' => 14.5,
             'deskripsi' => 'Aroma harum kuat.',
             'gambar' => 'melon-golden-aroma.png',
@@ -34,10 +39,15 @@ class KatalogTest extends TestCase
         $this->honey = $this->createMelon([
             'nama' => 'Melon Honey Globe',
             'jenis' => 'Honey Globe',
+            'harga_per_kg' => 40000,
             'harga' => 40000,
             'stok_kg' => 85,
             'greenhouse' => 'Greenhouse 02',
-            'jadwal_panen' => 'Siap kirim besok',
+            'jadwal_panen' => '2026-12-08',
+            'status' => 'Stok Siap',
+            'tingkat_manis' => 15.2,
+            'estimasi_berat' => 1.8,
+            'kualitas' => 'Premium',
             'brix' => 15.2,
             'deskripsi' => 'Rasa manis madu.',
             'gambar' => 'melon-honey-globe.png',
@@ -45,10 +55,15 @@ class KatalogTest extends TestCase
         $this->outOfStock = $this->createMelon([
             'nama' => 'Melon Golden Habis',
             'jenis' => 'Golden Aroma',
+            'harga_per_kg' => 35000,
             'harga' => 35000,
             'stok_kg' => 0,
             'greenhouse' => 'Greenhouse 03',
-            'jadwal_panen' => 'Stok habis',
+            'jadwal_panen' => '2026-12-09',
+            'status' => 'Stok Siap',
+            'tingkat_manis' => 14.0,
+            'estimasi_berat' => 1.6,
+            'kualitas' => 'Premium',
             'brix' => 14.0,
             'deskripsi' => 'Panen berikutnya segera.',
             'gambar' => 'melon-golden-aroma.png',
@@ -105,7 +120,7 @@ class KatalogTest extends TestCase
             ->assertSee('Rp40.000')
             ->assertSee('85 kg')
             ->assertSee('Greenhouse 02')
-            ->assertSee('Siap kirim besok')
+            ->assertSee('08 Des 2026')
             ->assertSee('15,2%')
             ->assertSee('Rasa manis madu.');
     }
