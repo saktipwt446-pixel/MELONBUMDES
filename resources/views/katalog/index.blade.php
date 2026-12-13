@@ -169,7 +169,7 @@
     <footer class="border-t border-footer-border bg-footer px-6 py-5">
         <div class="mx-auto flex max-w-site flex-col items-center justify-between gap-5 sm:flex-row">
             <div>
-                <strong class="font-sans text-navbar-brand font-medium leading-snug text-forest-700">Wisata Melon Golden — BUMDes Berseri</strong>
+                <strong class="font-sans text-xl font-normal leading-6 tracking-normal text-footer-heading">Wisata Melon Golden — BUMDes Berseri</strong>
                 <p class="mt-1 font-sans text-sm font-normal text-slate-600">Desa Kebocoran, Kec. Kedungbanteng, Banyumas</p>
             </div>
             <p class="text-xs text-muted">2026 BUMDes Berseri Desa Kebocoran</p>

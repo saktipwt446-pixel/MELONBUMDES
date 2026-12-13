@@ -50,6 +50,7 @@
     --color-field-border: #d5ddd0;
     --color-footer: #e6eae0;
     --color-footer-border: #d4ddd0;
+    --color-footer-heading: #1b4332;
 }
 
 @layer base {
