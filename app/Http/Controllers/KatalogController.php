@@ -31,7 +31,7 @@ class KatalogController extends Controller
             ->when(! in_array($sort, ['price-low', 'price-high'], true), fn (Builder $query) => $query->orderBy('id'))
             ->get();
 
-        return view('welcome', [
+        return view('katalog.index', [
             'melons' => $melons,
             'scheduleMelons' => Melon::query()->orderBy('id')->get(),
         ]);
@@ -39,6 +39,6 @@ class KatalogController extends Controller
 
     public function show(Melon $melon): View
     {
-        return view('melon-detail', compact('melon'));
+        return view('katalog.show', compact('melon'));
     }
 }
