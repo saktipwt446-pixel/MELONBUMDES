@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 @import 'tailwindcss';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
@@ -7,6 +8,74 @@
 @source "../**/*.vue";
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-baloo: 'Baloo 2', sans-serif;
+    --container-site: 71.25rem;
+    --text-navbar-brand: 22px;
+    --text-badge: 13px;
+    --text-caption: 13px;
+    --text-micro: 11px;
+    --scale-logo: 1.85;
+    --width-dialog: calc(100% - 2rem);
+    --grid-template-columns-harvest: 180px 1fr 1fr;
+    --grid-template-columns-filter: 2.2fr 1fr 1fr 1fr auto;
+    --grid-template-columns-filter-actions: 2.2fr 1fr 1fr 1fr auto auto;
+    --background-image-hero-overlay: linear-gradient(90deg, rgba(31, 71, 39, 0.92) 0%, rgba(31, 71, 39, 0.74) 52%, rgba(31, 71, 39, 0.22) 100%);
+    --shadow-filter: 0 2px 10px rgba(27, 67, 50, 0.06);
+
+    --color-forest-700: #22492a;
+    --color-forest-800: #22492a;
+    --color-forest-900: #193720;
+    --color-announcement-text: #f3f6ec;
+    --color-brand-title: #2b562f;
+    --color-exit-border: #cfd7c5;
+    --color-hero-badge: #d5e3b8;
+    --color-hero-badge-text: #2c522e;
+    --color-hero-subtitle: #e6ede4;
+    --color-product-badge: #f3f6ec;
+    --color-brand-surface: #ecf0e4;
+    --color-gold-500: #e59a24;
+    --color-gold-700: #b87424;
+    --color-page: #f7f7f0;
+    --color-panel: #ecefe3;
+    --color-copy: #2d3a2e;
+    --color-muted: #687569;
+    --color-product-title: #1f2d21;
+    --color-product-muted: #6b786c;
+    --color-success: #2e7d32;
+    --color-navbar-border: #d8dfce;
+    --color-panel-border: #dae0d0;
+    --color-card-border: #dce2d3;
+    --color-field-border: #d5ddd0;
+    --color-footer: #e6eae0;
+    --color-footer-border: #d4ddd0;
+    --color-footer-heading: #1b4332;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        min-width: 320px;
+    }
+
+    :focus-visible {
+        outline: 2px solid #22492a;
+        outline-offset: 3px;
+    }
+
+    button:not(:disabled),
+    select,
+    input[type='checkbox'] {
+        cursor: pointer;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
 }
