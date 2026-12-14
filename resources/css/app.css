@@ -24,11 +24,11 @@
     --background-image-hero-overlay: linear-gradient(90deg, rgba(31, 71, 39, 0.92) 0%, rgba(31, 71, 39, 0.74) 52%, rgba(31, 71, 39, 0.22) 100%);
     --shadow-filter: 0 2px 10px rgba(27, 67, 50, 0.06);
 
-    --color-forest-700: #22492a;
-    --color-forest-800: #22492a;
+    --color-forest-700: #1e3f20;
+    --color-forest-800: #1e3f20;
     --color-forest-900: #193720;
     --color-announcement-text: #f3f6ec;
-    --color-brand-title: #2b562f;
+    --color-brand-title: #1e3f20;
     --color-exit-border: #cfd7c5;
     --color-hero-badge: #d5e3b8;
     --color-hero-badge-text: #2c522e;
@@ -51,6 +51,19 @@
     --color-footer: #e6eae0;
     --color-footer-border: #d4ddd0;
     --color-footer-heading: #1b4332;
+    --color-storefront-topbar: #315c35;
+    --color-detail-page: #f6f5ea;
+    --color-detail-panel: #e9efe3;
+    --color-detail-image: #f0f2ef;
+    --color-detail-badge: #d5e6b5;
+    --color-detail-summary: #f8f9f7;
+    --color-detail-comments-border: #dce3db;
+    --color-detail-comment-border: #dce0d9;
+    --color-detail-comment-copy: #526055;
+    --color-detail-cta: #4e8235;
+    --color-detail-cta-hover: #3f732b;
+    --color-catalog-badge-text: #1e3f20;
+    --inset-shadow-detail: inset 0 4px 4px #0000001a;
 }
 
 @layer base {

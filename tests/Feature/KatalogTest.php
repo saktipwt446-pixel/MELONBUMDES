@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Melon;
+use App\Models\MelonComment;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -29,9 +30,10 @@ class KatalogTest extends TestCase
             'greenhouse' => 'Greenhouse 01',
             'jadwal_panen' => '2026-12-07',
             'status' => 'Panen Aktif',
-            'tingkat_manis' => 14.5,
-            'estimasi_berat' => 1.5,
-            'kualitas' => 'Premium',
+            'detail_badge_label' => 'Panen Hari Ini',
+            'tingkat_manis' => '14,5° Brix',
+            'estimasi_berat' => '1,4 – 1,8 kg',
+            'kualitas' => 'Grade A',
             'brix' => 14.5,
             'deskripsi' => 'Aroma harum kuat.',
             'gambar' => 'melon-golden-aroma.png',
@@ -45,9 +47,9 @@ class KatalogTest extends TestCase
             'greenhouse' => 'Greenhouse 02',
             'jadwal_panen' => '2026-12-08',
             'status' => 'Stok Siap',
-            'tingkat_manis' => 15.2,
-            'estimasi_berat' => 1.8,
-            'kualitas' => 'Premium',
+            'tingkat_manis' => '15,2° Brix',
+            'estimasi_berat' => '1,6 – 2 kg',
+            'kualitas' => 'Grade A',
             'brix' => 15.2,
             'deskripsi' => 'Rasa manis madu.',
             'gambar' => 'melon-honey-globe.png',
@@ -84,8 +86,8 @@ class KatalogTest extends TestCase
             ->assertSee('Menampilkan 1 jenis Melon siap kirim')
             ->assertSee('value="Honey"', false)
             ->assertSee('value="Honey Globe" selected', false)
-            ->assertSee(route('melon.show', $this->honey), false)
-            ->assertDontSee(route('melon.show', $this->golden), false)
+            ->assertSee(route('produk.show', 'honey-globe'), false)
+            ->assertDontSee(route('produk.show', 'golden-aroma'), false)
             ->assertDontSee('<script', false)
             ->assertDontSee('<dialog', false);
     }
@@ -99,30 +101,166 @@ class KatalogTest extends TestCase
         ]));
 
         $response->assertOk()
-            ->assertSee(route('melon.show', $this->golden), false)
-            ->assertSee(route('melon.show', $this->outOfStock), false);
+            ->assertSee(route('produk.show', 'golden-aroma'), false)
+            ->assertSee('Melon Golden Habis');
 
         $html = $response->getContent();
-        $outOfStockPosition = strpos($html, 'href="'.route('melon.show', $this->outOfStock).'"');
-        $goldenPosition = strpos($html, 'href="'.route('melon.show', $this->golden).'"');
+        $outOfStockPosition = strpos($html, 'Rp35.000');
+        $goldenPosition = strpos($html, 'Rp37.000');
 
         $this->assertIsInt($outOfStockPosition);
         $this->assertIsInt($goldenPosition);
         $this->assertLessThan($goldenPosition, $outOfStockPosition);
     }
 
+    public function test_seeded_catalog_and_detail_use_separate_images_and_descriptions(): void
+    {
+        $this->seed(\Database\Seeders\MelonSeeder::class);
+
+        $this->get(route('katalog.index'))
+            ->assertOk()
+            ->assertSee('Panen Aktif')
+            ->assertSee('Daging berwarna oranye keemasan yang renyah serta aroma harum kuat. • Stok: 117 kg')
+            ->assertSee('Kulit gading mulus dengan rasa manis madu yang tinggi. • Stok: 85 kg')
+            ->assertSee('Panen Aktif')
+            ->assertSee('Stok Siap')
+            ->assertSee('src="'.asset('images/melon-golden-aroma.png').'"', false)
+            ->assertSee('src="'.asset('images/melon-honey-globe.png').'"', false)
+            ->assertDontSee('images/melon-golden-detail.jpeg');
+
+        $this->get(route('produk.show', 'golden-aroma'))
+            ->assertOk()
+            ->assertSee('src="'.asset('images/melon-golden-detail.jpeg').'"', false)
+            ->assertSee('Melon unggulan hasil budidaya hidroponik Greenhouse 01 BUMDes Berseri Desa Kebocoran.');
+    }
+
     public function test_product_detail_displays_all_requested_specifications(): void
     {
-        $this->get(route('melon.show', $this->honey))
+        $this->seed(\Database\Seeders\MelonSeeder::class);
+        $this->seed(\Database\Seeders\MelonCommentSeeder::class);
+
+        $this->get(route('produk.show', 'honey-globe'))
             ->assertOk()
-            ->assertSee('Kembali ke Katalog')
-            ->assertSee('Honey Globe')
+            ->assertSee('Katalog Melon')
+            ->assertSee('Panen Hari Ini • Greenhouse 02')
+            ->assertSee('Jenis Honey Globe')
+            ->assertSee('Melon Honey Globe')
             ->assertSee('Rp40.000')
             ->assertSee('85 kg')
-            ->assertSee('Greenhouse 02')
-            ->assertSee('08 Des 2026')
-            ->assertSee('15,2%')
-            ->assertSee('Rasa manis madu.');
+            ->assertSee('14,5° Brix')
+            ->assertSee('1,4 – 1,8 kg')
+            ->assertSee('Grade A')
+            ->assertSee('Komentar (4)')
+            ->assertSee('Naufal Azfa Rais Pandia')
+            ->assertSee('10 Des 2026')
+            ->assertSee('Melon unggulan hasil budidaya hidroponik Greenhouse 02 BUMDes Berseri Desa Kebocoran.')
+            ->assertSee('src="'.asset('images/melon-honey-globe-detail.jpeg').'"', false)
+            ->assertDontSee('<script', false)
+            ->assertDontSee('onclick=', false)
+            ->assertDontSee('onchange=', false);
+
+        $this->get(route('produk.show', ['slug' => 'honey-globe', 'qty' => 3]))
+            ->assertOk()
+            ->assertSee('Rp120.000');
+    }
+
+    public function test_product_detail_renders_seeded_specs_comments_and_quantity_subtotal(): void
+    {
+        $this->seed(\Database\Seeders\MelonCommentSeeder::class);
+
+        $this->get(route('produk.show', ['slug' => 'golden-aroma', 'qty' => 3]))
+            ->assertOk()
+            ->assertSee('Melon Golden Aroma')
+            ->assertSee('Panen Hari Ini • Greenhouse 01')
+            ->assertSee('14,5° Brix')
+            ->assertSee('1,4 – 1,8 kg')
+            ->assertSee('Grade A')
+            ->assertSee('117 kg')
+            ->assertSee('Rp111.000')
+            ->assertSee('Komentar (4)')
+            ->assertSee('Naufal Azfa Rais Pandia')
+            ->assertSee('10 Des 2026')
+            ->assertSee('Katalog Melon')
+            ->assertSee('Keranjang')
+            ->assertDontSee('<script', false)
+            ->assertDontSee('onclick=', false)
+            ->assertDontSee('onchange=', false);
+    }
+
+    public function test_product_can_be_added_to_session_cart_and_badge_is_updated(): void
+    {
+        $this->post(route('cart.store'), [
+            'melon_id' => $this->golden->id,
+            'quantity' => 3,
+        ])->assertRedirect(route('produk.show', 'golden-aroma'));
+
+        $this->get(route('cart.index'))
+            ->assertOk()
+            ->assertSee('Keranjang, 3 produk', false)
+            ->assertSee('3 kg × Rp37.000')
+            ->assertSee('Rp111.000')
+            ->assertDontSee('<script', false);
+    }
+
+    public function test_honey_globe_can_be_added_to_the_session_cart(): void
+    {
+        $this->seed(\Database\Seeders\MelonSeeder::class);
+
+        $honey = Melon::query()->where('nama', 'Melon Honey Globe')->firstOrFail();
+
+        $this->post(route('cart.store'), [
+            'melon_id' => $honey->id,
+            'quantity' => 3,
+        ])->assertRedirect(route('produk.show', 'honey-globe'));
+
+        $this->get(route('cart.index'))
+            ->assertOk()
+            ->assertSee('Keranjang, 3 produk', false)
+            ->assertSee('3 kg × Rp40.000')
+            ->assertSee('Rp120.000');
+    }
+
+    public function test_customer_can_post_a_comment_and_see_it_rendered(): void
+    {
+        $body = 'Melonnya segar dan rasanya pas.';
+
+        $this->post(route('produk.comments.store', 'golden-aroma'), ['body' => $body])
+            ->assertRedirect(route('produk.show', 'golden-aroma').'#comments');
+
+        $this->get(route('produk.show', 'golden-aroma'))
+            ->assertOk()
+            ->assertSee('Komentar (1)')
+            ->assertSee('Tri Wahyudi')
+            ->assertSee($body);
+
+        $this->assertDatabaseHas('melon_comments', [
+            'melon_id' => $this->golden->id,
+            'author_name' => 'Tri Wahyudi',
+            'body' => $body,
+        ]);
+    }
+
+    public function test_customer_can_post_a_honey_globe_comment(): void
+    {
+        $this->seed(\Database\Seeders\MelonSeeder::class);
+        $this->seed(\Database\Seeders\MelonCommentSeeder::class);
+
+        $body = 'Melon Honey Globe sangat segar.';
+        $honey = Melon::query()->where('nama', 'Melon Honey Globe')->firstOrFail();
+
+        $this->post(route('produk.comments.store', 'honey-globe'), ['body' => $body])
+            ->assertRedirect(route('produk.show', 'honey-globe').'#comments');
+
+        $this->get(route('produk.show', 'honey-globe'))
+            ->assertOk()
+            ->assertSee('Komentar (5)')
+            ->assertSee($body);
+
+        $this->assertDatabaseHas('melon_comments', [
+            'melon_id' => $honey->id,
+            'author_name' => 'Tri Wahyudi',
+            'body' => $body,
+        ]);
     }
 
     private function createMelon(array $attributes): Melon

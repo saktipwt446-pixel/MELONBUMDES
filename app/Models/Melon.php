@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Melon extends Model
 {
@@ -20,7 +21,10 @@ class Melon extends Model
         'kualitas',
         'brix',
         'deskripsi',
+        'short_description',
+        'detail_badge_label',
         'gambar',
+        'detail_image_url',
     ];
 
     protected $casts = [
@@ -30,4 +34,26 @@ class Melon extends Model
         'stok_kg' => 'integer',
         'brix' => 'decimal:1',
     ];
+
+    public function getImageUrlAttribute(): string
+    {
+        return asset($this->imagePath($this->attributes['gambar'] ?? ''));
+    }
+
+    public function getDetailImageUrlAttribute(): ?string
+    {
+        $path = $this->attributes['detail_image_url'] ?? null;
+
+        return $path ? asset($this->imagePath($path)) : null;
+    }
+
+    public function comments(): HasMany
+    {
+        return $this->hasMany(MelonComment::class);
+    }
+
+    private function imagePath(string $path): string
+    {
+        return str_starts_with($path, 'images/') ? $path : 'images/'.$path;
+    }
 }
