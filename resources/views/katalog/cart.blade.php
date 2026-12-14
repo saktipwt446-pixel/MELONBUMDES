@@ -8,36 +8,37 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    @vite(['resources/css/app.css'])
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('css/custom.css') }}">
 </head>
-<body class="flex min-h-screen flex-col bg-page font-sans text-copy antialiased">
+<body class="d-flex min-vh-100 flex-column bg-page font-sans text-copy">
     @include('components.storefront-header')
 
-    <main class="w-full flex-1 px-6 py-8">
-        <div class="mx-auto max-w-site">
-            <h1 class="font-display text-2xl font-bold text-forest-700">Keranjang</h1>
+    <main class="flex-grow-1 py-4">
+        <div class="container">
+            <h1 class="font-display fs-4 fw-bold text-forest-700">Keranjang</h1>
 
             @if ($items->isEmpty())
-                <section class="mt-6 rounded-2xl border border-card-border bg-white p-6 text-sm text-muted">
+                <section class="mt-4 rounded-4 border border-card-border bg-white p-4 small text-muted">
                     Keranjang Anda masih kosong.
-                    <a class="ml-1 font-semibold text-forest-700 underline" href="{{ route('katalog.index') }}#catalog">Lihat katalog melon</a>
+                    <a class="ms-1 fw-semibold text-forest-700 text-decoration-underline" href="{{ route('katalog.index') }}#catalog">Lihat katalog melon</a>
                 </section>
             @else
-                <section class="mt-6 overflow-hidden rounded-2xl border border-card-border bg-white">
-                    <ul class="divide-y divide-card-border">
+                <section class="mt-4 overflow-hidden rounded-4 border border-card-border bg-white">
+                    <ul class="cart-items list-unstyled mb-0">
                         @foreach ($items as $item)
-                            <li class="flex flex-col gap-2 p-5 sm:flex-row sm:items-center sm:justify-between">
+                            <li class="d-flex flex-column gap-2 p-4 cart-item flex-sm-row flex-sm-wrap align-items-sm-center justify-content-sm-between">
                                 <div>
-                                    <h2 class="font-semibold text-forest-700">{{ $item['melon']->nama }}</h2>
-                                    <p class="mt-1 text-sm text-muted">{{ $item['quantity'] }} kg × Rp{{ number_format($item['melon']->harga_per_kg, 0, ',', '.') }}</p>
+                                    <h2 class="mb-1 fs-6 fw-semibold text-forest-700">{{ $item['melon']->nama }}</h2>
+                                    <p class="mb-0 small text-muted">{{ $item['quantity'] }} kg × Rp{{ number_format($item['melon']->harga_per_kg, 0, ',', '.') }}</p>
                                 </div>
-                                <p class="font-semibold text-forest-700">Rp{{ number_format($item['subtotal'], 0, ',', '.') }}</p>
+                                <p class="mb-0 fw-semibold text-forest-700">Rp{{ number_format($item['subtotal'], 0, ',', '.') }}</p>
                             </li>
                         @endforeach
                     </ul>
-                    <div class="flex items-center justify-between border-t border-card-border bg-panel px-5 py-4">
-                        <span class="font-semibold text-forest-700">Total</span>
-                        <strong class="text-lg text-forest-700">Rp{{ number_format($total, 0, ',', '.') }}</strong>
+                    <div class="d-flex align-items-center justify-content-between border-top border-card-border bg-panel px-4 py-3">
+                        <span class="fw-semibold text-forest-700">Total</span>
+                        <strong class="fs-5 text-forest-700">Rp{{ number_format($total, 0, ',', '.') }}</strong>
                     </div>
                 </section>
             @endif
@@ -45,5 +46,6 @@
     </main>
 
     @include('components.storefront-footer')
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

@@ -1,38 +1,38 @@
-<div class="w-full bg-storefront-topbar px-6 py-2 text-xs text-white">
-    <div class="mx-auto flex max-w-site flex-col gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
-        <p>BUMDes Berseri, Desa Kebocoran — Penjualan Resmi Hasil Panen Greenhouse (Eceran &amp; Reseller)</p>
-        <p class="shrink-0">Layanan Pengiriman: Senin–Minggu 08.00–16.00 WIB</p>
+<div class="storefront-topbar px-4 py-2 small text-white">
+    <div class="site-container d-flex flex-column gap-1 flex-sm-row align-items-sm-center justify-content-sm-between gap-sm-4">
+        <p class="mb-0">BUMDes Berseri, Desa Kebocoran — Penjualan Resmi Hasil Panen Greenhouse (Eceran &amp; Reseller)</p>
+        <p class="mb-0 flex-shrink-0">Layanan Pengiriman: Senin–Minggu 08.00–16.00 WIB</p>
     </div>
 </div>
 
-<header class="border-b border-navbar-border bg-brand-surface">
-    <nav class="mx-auto flex max-w-site flex-wrap items-center justify-between gap-x-6 gap-y-3 px-6 py-3" aria-label="Navigasi utama">
-        <a class="flex items-center gap-3 rounded-xl text-forest-700 no-underline transition hover:text-forest-900" href="{{ route('katalog.index') }}" aria-label="Melon Golden, halaman utama">
-            <span class="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-gray-200/80 bg-white p-0 shadow-xs">
-                <img class="h-full w-full scale-logo object-contain" src="{{ asset('images/logo-melon-golden.jpeg') }}" alt="Logo Melon Golden">
+<header class="border-bottom border-navbar-border bg-brand-surface">
+    <nav class="site-container d-flex flex-wrap align-items-center justify-content-between gap-3 px-4 py-3" aria-label="Navigasi utama">
+        <a class="d-flex align-items-center gap-3 rounded-3 text-forest-700 text-decoration-none transition-color hover-forest-dark" href="{{ route('katalog.index') }}" aria-label="Melon Golden, halaman utama">
+            <span class="brand-logo d-flex flex-shrink-0 align-items-center justify-content-center overflow-hidden rounded-4 border border-neutral-soft bg-white">
+                <img class="h-100 w-100 logo-image-scale object-fit-contain" src="{{ asset('images/logo-melon-golden.jpeg') }}" alt="Logo Melon Golden">
             </span>
-            <span class="font-baloo text-navbar-brand font-extrabold leading-none tracking-tight text-brand-title">Melon Golden</span>
+            <span class="font-baloo navbar-brand-size fw-bolder lh-1 letter-spacing-tight text-brand-title">Melon Golden</span>
         </a>
 
-        <div class="order-3 flex w-full items-center justify-center gap-6 sm:order-0 sm:w-auto">
+        <div class="order-3 d-flex w-100 align-items-center justify-content-center gap-4 order-sm-0 w-sm-auto">
             <a @class([
-                'border-b-2 px-1 py-2 text-sm font-bold transition',
-                'border-forest-700 text-forest-700 hover:text-forest-900' => ! request()->routeIs('cart.index'),
-                'border-transparent text-copy hover:text-forest-700' => request()->routeIs('cart.index'),
+                'border-bottom border-2 px-1 py-2 small fw-bold text-decoration-none transition-color',
+                'store-nav-active' => ! request()->routeIs('cart.index'),
+                'store-nav-inactive' => request()->routeIs('cart.index'),
             ]) href="{{ route('katalog.index') }}#catalog">Katalog Melon</a>
             <a @class([
-                'inline-flex items-center gap-2 border-b-2 px-1 py-2 text-sm font-bold transition',
-                'border-forest-700 text-forest-700 hover:text-forest-900' => request()->routeIs('cart.index'),
-                'border-transparent text-copy hover:text-forest-700' => ! request()->routeIs('cart.index'),
+                'd-inline-flex align-items-center gap-2 border-bottom border-2 px-1 py-2 small fw-bold text-decoration-none transition-color',
+                'store-nav-active' => request()->routeIs('cart.index'),
+                'store-nav-inactive' => ! request()->routeIs('cart.index'),
             ]) href="{{ route('cart.index') }}" aria-label="Keranjang, {{ array_sum(session('cart', [])) }} produk">
                 Keranjang
-                <span class="grid size-5 place-items-center rounded-full bg-[#7F4F24] text-micro font-semibold text-white">{{ array_sum(session('cart', [])) }}</span>
+                <span class="cart-count d-flex align-items-center justify-content-center rounded-circle bg-cart-badge small fw-semibold text-white">{{ array_sum(session('cart', [])) }}</span>
             </a>
         </div>
 
-        <div class="flex items-center gap-3 text-sm">
-            <span>Halo, <strong class="font-display font-semibold text-forest-800">Tri Wahyudi</strong></span>
-            <a class="rounded-lg border border-exit-border bg-white px-3 py-2 font-semibold text-copy transition hover:border-forest-700 hover:bg-forest-700 hover:text-white" href="{{ route('katalog.index') }}">Keluar</a>
+        <div class="d-flex align-items-center gap-3 small">
+            <span>Halo, <strong class="font-display fw-semibold text-forest-800">Tri Wahyudi</strong></span>
+            <a class="btn btn-sm exit-button border border-exit-border bg-white fw-semibold text-copy transition-color" href="{{ route('katalog.index') }}">Keluar</a>
         </div>
     </nav>
 </header>
