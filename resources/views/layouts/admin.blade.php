@@ -8,11 +8,16 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    @vite(['resources/css/app.css'])
+    @if (! request()->routeIs('admin.komentar*'))
+        @vite(['resources/css/app.css'])
+    @else
+        <link rel="stylesheet" href="{{ asset('css/admin-komentar.css') }}">
+    @endif
+    @yield('head')
 </head>
-<body class="min-h-screen bg-page font-sans text-copy antialiased">
-    <div class="min-h-screen md:flex">
-        <aside class="flex min-h-screen w-full shrink-0 flex-col justify-between bg-[#335D38] px-4 py-6 text-white md:w-60">
+<body class="@yield('bodyClass', 'min-h-screen bg-page font-sans text-copy antialiased')">
+    <div class="@yield('shellClass', 'min-h-screen md:flex')">
+        <aside class="admin-sidebar flex min-h-screen w-full shrink-0 flex-col justify-between bg-[#335D38] px-4 py-6 text-white md:w-60">
             <div>
                 <div class="flex items-center gap-3">
                     <span class="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-gray-200/80 bg-white p-0 shadow-xs">
@@ -36,7 +41,7 @@
                         </svg>
                         Ringkasan
                     </a>
-                    <a class="flex items-center gap-3 rounded-xl bg-white/15 px-3.5 py-2.5 font-sans text-[13px] font-semibold text-white transition-colors" href="{{ route('admin.produk.index') }}" aria-current="page">
+                    <a class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 font-sans text-[13px] {{ request()->routeIs('admin.produk.*') ? 'font-semibold text-white bg-white/15' : 'font-medium text-white/85' }} transition-colors" href="{{ route('admin.produk.index') }}" @if(request()->routeIs('admin.produk.*')) aria-current="page" @endif>
                         <svg class="h-[18px] w-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="m10 11 11 .9a1 1 0 0 1 .8 1.1l-.665 4.158a1 1 0 0 1-.988.842H20"/>
                             <path d="M16 18h-5"/>
@@ -69,7 +74,7 @@
                         </svg>
                         Kelola Pesanan
                     </a>
-                    <a class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 font-sans text-[13px] font-medium text-white/85 transition-colors hover:bg-white/10 hover:text-white" href="#" aria-disabled="true">
+                    <a class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 font-sans text-[13px] {{ request()->routeIs('admin.komentar*') ? 'font-semibold text-white bg-[#527A53]' : 'font-medium text-white/85' }} transition-colors hover:bg-white/10 hover:text-white" href="{{ route('admin.komentar') }}" @if(request()->routeIs('admin.komentar*')) aria-current="page" @endif>
                         <svg class="h-[18px] w-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
                             <path d="M13 8H7"/>
@@ -113,7 +118,7 @@
             </div>
         </aside>
 
-        <main class="min-w-0 flex-1 px-4 py-6 font-sans sm:px-6 lg:px-10 lg:py-9">
+        <main class="@yield('mainClass', 'min-w-0 flex-1 px-4 py-6 font-sans sm:px-6 lg:px-10 lg:py-9')">
             @yield('content')
         </main>
     </div>

@@ -49,7 +49,7 @@ class Melon extends Model
 
     public function comments(): HasMany
     {
-        return $this->hasMany(MelonComment::class);
+        return $this->hasMany(Komentar::class, 'melon_id');
     }
 
     private function imagePath(string $path): string

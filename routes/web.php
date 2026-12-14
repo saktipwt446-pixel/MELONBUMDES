@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AdminProdukController;
 use App\Http\Controllers\KatalogController;
+use App\Http\Controllers\KomentarController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [KatalogController::class, 'index'])->name('katalog.index');
@@ -18,3 +19,13 @@ Route::resource('/admin/produk', AdminProdukController::class)
     ->parameters(['produk' => 'produk'])
     ->except(['show'])
     ->names('admin.produk');
+Route::get('/admin/komentar', [KomentarController::class, 'index'])->name('admin.komentar');
+Route::get('/admin/komentar/create', [KomentarController::class, 'create'])->name('admin.komentar.create');
+Route::post('/admin/komentar', [KomentarController::class, 'store'])->name('admin.komentar.store');
+Route::get('/admin/komentar/{komentar}/edit', [KomentarController::class, 'edit'])->name('admin.komentar.edit');
+Route::patch('/admin/komentar/{komentar}', [KomentarController::class, 'update'])->name('admin.komentar.update');
+Route::get('/admin/komentar/{komentar}/reply', [KomentarController::class, 'replyForm'])->name('admin.komentar.reply');
+Route::patch('/admin/komentar/{komentar}/reply', [KomentarController::class, 'reply'])->name('admin.komentar.reply.update');
+Route::patch('/admin/komentar/{komentar}/visibility', [KomentarController::class, 'toggleVisibility'])->name('admin.komentar.visibility');
+Route::get('/admin/komentar/{komentar}/confirm-delete', [KomentarController::class, 'confirmDelete'])->name('admin.komentar.confirm-delete');
+Route::delete('/admin/komentar/{komentar}', [KomentarController::class, 'destroy'])->name('admin.komentar.destroy');
