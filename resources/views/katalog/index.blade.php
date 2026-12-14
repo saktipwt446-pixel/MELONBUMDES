@@ -12,36 +12,7 @@
     @vite(['resources/css/app.css'])
 </head>
 <body class="min-h-screen bg-page font-sans text-copy antialiased">
-    <div class="w-full bg-forest-700 px-6 py-2 text-xs text-announcement-text">
-        <div class="mx-auto flex max-w-site flex-col gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
-            <p>BUMDes Berseri, Desa Kebocoran — Penjualan Resmi Hasil Panen Greenhouse (Eceran &amp; Reseller)</p>
-            <p class="shrink-0">Layanan Pengiriman: Senin–Minggu 08.00–16.00 WIB</p>
-        </div>
-    </div>
-
-    <header class="border-b border-navbar-border bg-brand-surface">
-        <nav class="mx-auto flex max-w-site flex-wrap items-center justify-between gap-x-6 gap-y-3 px-6 py-3" aria-label="Navigasi utama">
-            <a class="flex items-center gap-3 rounded-xl text-forest-700 no-underline transition hover:text-forest-900" href="/" aria-label="Melon Golden, halaman utama">
-                <span class="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-gray-200/80 bg-white p-0 shadow-xs">
-                    <img class="h-full w-full scale-logo object-contain" src="{{ asset('images/logo-melon-golden.jpeg') }}" alt="Logo Melon Golden">
-                </span>
-                <span class="font-baloo text-navbar-brand font-extrabold leading-none tracking-tight text-brand-title">Melon Golden</span>
-            </a>
-
-            <div class="order-3 flex w-full items-center justify-center gap-6 sm:order-0 sm:w-auto">
-                <a class="border-b-2 border-forest-700 px-1 py-2 text-sm font-bold text-forest-700 transition hover:text-forest-900" href="{{ route('katalog.index') }}#catalog">Katalog Melon</a>
-                <button class="inline-flex items-center gap-2 rounded-lg px-1 py-2 text-sm font-bold text-copy transition hover:text-forest-700" type="button" id="cartButton" aria-label="Keranjang, 0 produk">
-                    Keranjang
-                    <span class="grid size-5 place-items-center rounded-full bg-gold-500 text-micro font-semibold text-white" id="cartBadge">0</span>
-                </button>
-            </div>
-
-            <div class="flex items-center gap-3 text-sm">
-                <span>Halo, <strong class="font-display font-semibold text-forest-800">Tri Wahyudi</strong></span>
-                <a class="rounded-lg border border-exit-border bg-white px-3 py-2 font-semibold text-copy transition hover:border-forest-700 hover:bg-forest-700 hover:text-white" href="#catalog">Keluar</a>
-            </div>
-        </nav>
-    </header>
+    @include('components.storefront-header')
 
     <main>
         <section class="px-6 pb-8 pt-8" aria-labelledby="hero-title">
@@ -144,16 +115,16 @@
                 <div class="grid grid-cols-1 gap-6 md:grid-cols-2" id="productGrid">
                     @foreach ($melons as $melon)
                     <article class="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-card-border bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
-                        <div class="relative h-70 w-full overflow-hidden bg-brand-surface">
-                            <img class="h-full w-full object-cover object-center" src="{{ asset(str_starts_with($melon->gambar, 'images/') ? $melon->gambar : 'images/'.$melon->gambar) }}" alt="{{ $melon->nama }} matang di tanaman greenhouse" loading="lazy" decoding="async">
-                            <span class="absolute left-3 top-3 rounded-full bg-product-badge px-3 py-1 text-xs font-medium text-forest-700">{{ $melon->status }}</span>
+                        <div class="relative w-full overflow-hidden bg-brand-surface">
+                            <img class="h-64 w-full rounded-t-2xl object-cover object-center sm:h-72" src="{{ $melon->image_url }}" alt="{{ $melon->nama }} matang di tanaman greenhouse" loading="lazy" decoding="async">
+                            <span class="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-xs font-medium text-catalog-badge-text">{{ $melon->status }}</span>
                         </div>
                         <div class="flex flex-1 flex-col p-6">
                             <h3 class="font-display text-lg font-bold text-product-title">{{ $melon->nama }}</h3>
-                            <p class="mt-2 text-caption leading-5 text-product-muted">{{ $melon->deskripsi }} • Stok: {{ $melon->stok_kg }} kg</p>
+                            <p class="mt-2 text-caption leading-5 text-product-muted">{{ $melon->short_description ?? $melon->deskripsi }} • Stok: {{ $melon->stok_kg }} kg</p>
                             <div class="mt-auto pt-5">
                                 <p class="mb-3 font-bold text-gold-700"><span class="text-xl">Rp{{ number_format($melon->harga_per_kg, 0, ',', '.') }}</span> <span class="text-xs font-normal text-product-muted">/ kg</span></p>
-                                <a class="flex w-full items-center justify-center gap-2 rounded-lg bg-forest-700 py-2.5 text-sm font-medium text-white transition hover:bg-forest-900" href="{{ route('melon.show', $melon) }}">
+                                <a class="flex w-2/3 items-center justify-center gap-2 rounded-lg bg-forest-700 py-2.5 text-sm font-medium text-white transition hover:bg-forest-900" href="{{ route('produk.show', \Illuminate\Support\Str::slug($melon->jenis)) }}">
                                     <svg class="size-4 fill-none stroke-current stroke-2" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10s3-4.5 8-4.5S18 10 18 10s-3 4.5-8 4.5S2 10 2 10Z"/><circle cx="10" cy="10" r="2.2"/></svg>
                                     Lihat Produk
                                 </a>
@@ -166,15 +137,7 @@
         </section>
     </main>
 
-    <footer class="border-t border-footer-border bg-footer px-6 py-5">
-        <div class="mx-auto flex max-w-site flex-col items-center justify-between gap-5 sm:flex-row">
-            <div>
-                <strong class="font-sans text-xl font-normal leading-6 tracking-normal text-footer-heading">Wisata Melon Golden — BUMDes Berseri</strong>
-                <p class="mt-1 font-sans text-sm font-normal text-slate-600">Desa Kebocoran, Kec. Kedungbanteng, Banyumas</p>
-            </div>
-            <p class="text-xs text-muted">2026 BUMDes Berseri Desa Kebocoran</p>
-        </div>
-    </footer>
+    @include('components.storefront-footer')
 
 </body>
 </html>
