@@ -9,12 +9,12 @@
 
     <div class="head">
         <h1>Kelola Komentar Pelanggan</h1>
-        <a class="btn-add" href="{{ route('admin.komentar.create') }}">
+        <button class="btn-add" type="button" data-bs-toggle="modal" data-bs-target="#createCommentModal">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
                 <path d="M12 5v14M5 12h14"/>
             </svg>
             Tambah Komentar
-        </a>
+        </button>
     </div>
 
     <div class="stats">
@@ -51,9 +51,9 @@
         <form method="GET" action="{{ route('admin.komentar') }}">
             <input type="hidden" name="status" value="{{ $activeStatus === 'semua' ? '' : $activeStatus }}">
             <select name="melon" aria-label="Jenis melon">
-                <option value="">Semua Jenis Melon</option>
+                <option value="" @selected($selectedMelon === null)>Semua Jenis Melon</option>
                 @foreach ($melons as $melon)
-                    <option value="{{ $melon->id }}" @selected($selectedMelon === $melon->id)>{{ $melon->nama }}</option>
+                    <option value="{{ $melon->id }}" @selected((string) $selectedMelon === (string) $melon->id)>{{ $melon->nama }}</option>
                 @endforeach
             </select>
             <div class="search">
@@ -118,4 +118,78 @@
             <p class="empty">Tidak ada komentar yang cocok dengan filter.</p>
         @endforelse
     </div>
+
+    <div class="modal fade comment-modal" id="createCommentModal" tabindex="-1" aria-labelledby="createCommentModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title" id="createCommentModalLabel">Tambah Komentar Produk</h2>
+                </div>
+                <form method="POST" action="{{ route('admin.komentar.store') }}">
+                    @csrf
+                    <div class="modal-body comment-modal-body">
+                        @if ($errors->any())
+                            <div class="comment-modal-errors" role="alert">
+                                <strong>Periksa kembali data komentar:</strong>
+                                <ul>
+                                    @foreach ($errors->all() as $error)
+                                        <li>{{ $error }}</li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                        @endif
+
+                        <div class="comment-modal-field">
+                            <label for="create_author_name">Nama Pelanggan <span>*</span></label>
+                            <input id="create_author_name" name="author_name" type="text" value="{{ old('author_name') }}" placeholder="Contoh: Rian Hidayat" required>
+                        </div>
+
+                        <div class="comment-modal-field">
+                            <label for="create_melon_id">Jenis Melon <span>*</span></label>
+                            <select id="create_melon_id" name="melon_id" required>
+                                <option value="">Pilih jenis melon</option>
+                                @foreach ($melons as $melon)
+                                    <option value="{{ $melon->id }}" @selected((string) old('melon_id') === (string) $melon->id)>{{ $melon->nama }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+
+                        <div class="comment-modal-field">
+                            <label for="create_commented_at">Tanggal Komentar <span>*</span></label>
+                            <input id="create_commented_at" name="commented_at" type="date" value="{{ old('commented_at', now()->toDateString()) }}" required>
+                        </div>
+
+                        <div class="comment-modal-field">
+                            <label for="create_body">Isi Komentar <span>*</span></label>
+                            <textarea id="create_body" name="body" rows="4" required>{{ old('body') }}</textarea>
+                        </div>
+
+                        <fieldset class="comment-modal-field comment-modal-status">
+                            <legend>Status Tampil <span class="comment-modal-required">*</span></legend>
+                            <label for="create_status_public">
+                                <input id="create_status_public" name="status" type="radio" value="tampil" @checked(old('status', 'tampil') !== 'disembunyikan') required>
+                                Tampil Publik
+                            </label>
+                            <label for="create_status_hidden">
+                                <input id="create_status_hidden" name="status" type="radio" value="disembunyikan" @checked(old('status') === 'disembunyikan')>
+                                Disembunyikan (Draf)
+                            </label>
+                        </fieldset>
+                    </div>
+                    <div class="modal-footer comment-modal-footer">
+                        <button class="comment-modal-cancel" type="button" data-bs-dismiss="modal">Batal</button>
+                        <button class="comment-modal-submit" type="submit">Simpan Komentar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    @if ($errors->any())
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                bootstrap.Modal.getOrCreateInstance(document.getElementById('createCommentModal')).show();
+            });
+        </script>
+    @endif
 @endsection

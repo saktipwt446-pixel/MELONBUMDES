@@ -17,7 +17,12 @@ class KomentarController extends Controller
         $status = in_array($status, ['semua', 'tampil', 'disembunyikan', 'belum-dibalas'], true)
             ? $status
             : 'semua';
-        $melonId = $request->filled('melon') ? (int) $request->query('melon') : null;
+        $melons = Melon::query()->orderBy('nama')->get();
+        $requestedMelonId = filter_var($request->query('melon'), FILTER_VALIDATE_INT);
+        $selectedMelon = $requestedMelonId !== false
+            && $melons->contains(fn (Melon $melon) => (int) $melon->id === $requestedMelonId)
+                ? $requestedMelonId
+                : null;
         $search = trim((string) $request->query('q', ''));
 
         $query = Komentar::query()->with('melon');
@@ -30,8 +35,8 @@ class KomentarController extends Controller
             $query->whereNull('reply');
         }
 
-        if ($melonId) {
-            $query->where('melon_id', $melonId);
+        if ($selectedMelon !== null) {
+            $query->where('melon_id', $selectedMelon);
         }
 
         if ($search !== '') {
@@ -56,8 +61,8 @@ class KomentarController extends Controller
             'comments' => $comments,
             'counts' => $counts,
             'activeStatus' => $status,
-            'melons' => Melon::query()->orderBy('nama')->get(),
-            'selectedMelon' => $melonId,
+            'melons' => $melons,
+            'selectedMelon' => $selectedMelon,
             'search' => $search,
         ]);
     }
@@ -86,20 +91,14 @@ class KomentarController extends Controller
 
     public function edit(Komentar $komentar): View
     {
-        return view('admin.komentar.edit', [
-            'komentar' => $komentar,
-            'melons' => Melon::query()->orderBy('nama')->get(),
-        ]);
+        return view('admin.komentar.edit', ['komentar' => $komentar]);
     }
 
     public function update(Request $request, Komentar $komentar): RedirectResponse
     {
         $data = $request->validate([
-            'melon_id' => ['required', 'integer', Rule::exists('melons', 'id')],
-            'author_name' => ['required', 'string', 'max:255'],
-            'commented_at' => ['required', 'date'],
             'body' => ['required', 'string', 'max:5000'],
-            'status' => ['required', Rule::in(['tampil', 'disembunyikan', 'tinjauan'])],
+            'status' => ['required', Rule::in(['tampil', 'disembunyikan'])],
         ]);
 
         $komentar->update($data);
