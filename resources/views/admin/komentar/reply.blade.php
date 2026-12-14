@@ -1,21 +1,18 @@
-@extends('layouts.admin')
+@extends('layouts.komentar')
 
 @section('title', 'Balas Komentar')
-@section('bodyClass', 'admin-komentar-page')
-@section('shellClass', 'admin-komentar-shell')
-@section('mainClass', 'admin-komentar-main')
 
 @section('content')
-    <div class="komentar-form-page">
-        <a class="komentar-back" href="{{ route('admin.komentar') }}">← Kembali ke Kelola Komentar</a>
+    <div class="form-page">
+        <a class="form-back" href="{{ route('admin.komentar') }}">← Kembali ke Kelola Komentar</a>
         <h1>Balas Komentar</h1>
 
-        <article class="komentar-preview">
+        <article class="form-preview">
             <strong>{{ $komentar->author_name }}</strong>
             <p>{{ $komentar->body }}</p>
         </article>
 
-        <form class="komentar-form" method="POST" action="{{ route('admin.komentar.reply.update', $komentar) }}">
+        <form class="comment-form" method="POST" action="{{ route('admin.komentar.reply.update', $komentar) }}">
             @csrf
             @method('PATCH')
 
@@ -25,7 +22,7 @@
                 <textarea id="reply" name="reply" rows="5" required>{{ old('reply', $komentar->reply) }}</textarea>
             </label>
 
-            <div class="komentar-form-actions">
+            <div class="form-actions">
                 <a class="form-cancel" href="{{ route('admin.komentar') }}">Batal</a>
                 <button class="form-submit" type="submit">Simpan Balasan</button>
             </div>

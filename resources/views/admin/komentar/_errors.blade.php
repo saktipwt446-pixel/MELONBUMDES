@@ -1,5 +1,5 @@
 @if ($errors->any())
-    <div class="komentar-errors" role="alert">
+    <div class="form-errors" role="alert">
         <strong>Periksa kembali data yang dimasukkan:</strong>
         <ul>
             @foreach ($errors->all() as $error)

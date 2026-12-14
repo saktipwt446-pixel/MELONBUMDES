@@ -8,32 +8,34 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    @if (! request()->routeIs('admin.komentar*'))
+    @if (request()->routeIs('admin.produk.*', 'admin.products.*'))
+        <link rel="stylesheet" href="{{ asset('css/admin-produk.css') }}">
+    @elseif (! request()->routeIs('admin.komentar*'))
         @vite(['resources/css/app.css'])
     @else
         <link rel="stylesheet" href="{{ asset('css/admin-komentar.css') }}">
     @endif
     @yield('head')
 </head>
-<body class="@yield('bodyClass', 'min-h-screen bg-page font-sans text-copy antialiased')">
-    <div class="@yield('shellClass', 'min-h-screen md:flex')">
-        <aside class="admin-sidebar flex min-h-screen w-full shrink-0 flex-col justify-between bg-[#335D38] px-4 py-6 text-white md:w-60">
+<body class="@if (request()->routeIs('admin.produk.*', 'admin.products.*')) admin-produk-page @else @yield('bodyClass', 'min-h-screen bg-page font-sans text-copy antialiased') @endif">
+    <div class="@if (request()->routeIs('admin.produk.*', 'admin.products.*')) admin-produk-shell @else @yield('shellClass', 'min-h-screen md:flex') @endif">
+        <aside class="@if (request()->routeIs('admin.produk.*', 'admin.products.*')) admin-produk-sidebar @else admin-sidebar flex min-h-screen w-full shrink-0 flex-col justify-between bg-[#335D38] px-4 py-6 text-white md:w-60 @endif">
             <div>
-                <div class="flex items-center gap-3">
-                    <span class="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-gray-200/80 bg-white p-0 shadow-xs">
-                        <img class="h-full w-full scale-logo object-contain" src="{{ asset('images/logo-melon-golden.jpeg') }}" alt="Logo Melon Golden">
+                <div class="@if (request()->routeIs('admin.produk.*', 'admin.products.*')) admin-produk-brand @else flex items-center gap-3 @endif">
+                    <span class="@if (request()->routeIs('admin.produk.*', 'admin.products.*')) admin-produk-logo @else flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-gray-200/80 bg-white p-0 shadow-xs @endif">
+                        <img class="@if (request()->routeIs('admin.produk.*', 'admin.products.*')) admin-produk-logo-image @else h-full w-full scale-logo object-contain @endif" src="{{ asset('images/logo-melon-golden.jpeg') }}" alt="Logo Melon Golden">
                     </span>
-                    <div>
-                        <p class="font-baloo text-[20px] font-bold leading-none text-[#F4D35E]">Melon Golden</p>
-                        <p class="mt-1.5 font-sans text-[11px] font-semibold uppercase tracking-[0.08em] text-[#7EC49E]">DASH PENGELOLA</p>
+                    <div class="@if (request()->routeIs('admin.produk.*', 'admin.products.*')) admin-produk-brand-copy @endif">
+                        <p class="@if (request()->routeIs('admin.produk.*', 'admin.products.*')) admin-produk-brand-name @else font-baloo text-[20px] font-bold leading-none text-[#F4D35E] @endif">Melon Golden</p>
+                        <p class="@if (request()->routeIs('admin.produk.*', 'admin.products.*')) admin-produk-brand-subtitle @else mt-1.5 font-sans text-[11px] font-semibold uppercase tracking-[0.08em] text-[#7EC49E] @endif">DASH PENGELOLA</p>
                     </div>
                 </div>
 
-                <div class="my-5 border-t border-white/15" aria-hidden="true"></div>
+                <div class="@if (request()->routeIs('admin.produk.*', 'admin.products.*')) admin-produk-divider @else my-5 border-t border-white/15 @endif" aria-hidden="true"></div>
 
-                <nav class="space-y-1" aria-label="Navigasi admin">
-                    <a class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 font-sans text-[13px] font-medium text-white/85 transition-colors hover:bg-white/10 hover:text-white" href="{{ route('admin.produk.index') }}">
-                        <svg class="h-[18px] w-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <nav class="@if (request()->routeIs('admin.produk.*', 'admin.products.*')) admin-produk-nav @else space-y-1 @endif" aria-label="Navigasi admin">
+                    <a class="@if (request()->routeIs('admin.produk.*', 'admin.products.*')) admin-produk-nav-link @else flex items-center gap-3 rounded-xl px-3.5 py-2.5 font-sans text-[13px] font-medium text-white/85 transition-colors hover:bg-white/10 hover:text-white @endif" href="{{ route('admin.produk.index') }}">
+                        <svg class="@if (request()->routeIs('admin.produk.*', 'admin.products.*')) admin-produk-nav-icon @else h-[18px] w-[18px] shrink-0 @endif" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <rect width="7" height="7" x="3" y="3" rx="1.5"/>
                             <rect width="7" height="7" x="14" y="3" rx="1.5"/>
                             <rect width="7" height="7" x="14" y="14" rx="1.5"/>
@@ -41,8 +43,8 @@
                         </svg>
                         Ringkasan
                     </a>
-                    <a class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 font-sans text-[13px] {{ request()->routeIs('admin.produk.*') ? 'font-semibold text-white bg-white/15' : 'font-medium text-white/85' }} transition-colors" href="{{ route('admin.produk.index') }}" @if(request()->routeIs('admin.produk.*')) aria-current="page" @endif>
-                        <svg class="h-[18px] w-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <a class="@if (request()->routeIs('admin.produk.*', 'admin.products.*')) admin-produk-nav-link admin-produk-nav-link-active @else flex items-center gap-3 rounded-xl px-3.5 py-2.5 font-sans text-[13px] font-medium text-white/85 transition-colors @endif" href="{{ route('admin.produk.index') }}" @if(request()->routeIs('admin.produk.*', 'admin.products.*')) aria-current="page" @endif>
+                        <svg class="@if (request()->routeIs('admin.produk.*', 'admin.products.*')) admin-produk-nav-icon @else h-[18px] w-[18px] shrink-0 @endif" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="m10 11 11 .9a1 1 0 0 1 .8 1.1l-.665 4.158a1 1 0 0 1-.988.842H20"/>
                             <path d="M16 18h-5"/>
                             <path d="M18 5a1 1 0 0 0-1 1v5.573"/>
@@ -55,8 +57,8 @@
                         </svg>
                         Produk &amp; Jadwal Panen
                     </a>
-                    <a class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 font-sans text-[13px] font-medium text-white/85 transition-colors hover:bg-white/10 hover:text-white" href="#" aria-disabled="true">
-                        <svg class="h-[18px] w-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <a class="@if (request()->routeIs('admin.produk.*', 'admin.products.*')) admin-produk-nav-link @else flex items-center gap-3 rounded-xl px-3.5 py-2.5 font-sans text-[13px] font-medium text-white/85 transition-colors hover:bg-white/10 hover:text-white @endif" href="#" aria-disabled="true">
+                        <svg class="@if (request()->routeIs('admin.produk.*', 'admin.products.*')) admin-produk-nav-icon @else h-[18px] w-[18px] shrink-0 @endif" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M21 10V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l2-1.14"/>
                             <path d="m7.5 4.27 9 5.15"/>
                             <polyline points="3.29 7 12 12 20.71 7"/>
@@ -66,24 +68,24 @@
                         </svg>
                         Stok &amp; Barang Masuk
                     </a>
-                    <a class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 font-sans text-[13px] font-medium text-white/85 transition-colors hover:bg-white/10 hover:text-white" href="#" aria-disabled="true">
-                        <svg class="h-[18px] w-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <a class="@if (request()->routeIs('admin.produk.*', 'admin.products.*')) admin-produk-nav-link @else flex items-center gap-3 rounded-xl px-3.5 py-2.5 font-sans text-[13px] font-medium text-white/85 transition-colors hover:bg-white/10 hover:text-white @endif" href="#" aria-disabled="true">
+                        <svg class="@if (request()->routeIs('admin.produk.*', 'admin.products.*')) admin-produk-nav-icon @else h-[18px] w-[18px] shrink-0 @endif" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
                             <path d="M3 6h18"/>
                             <path d="M16 10a4 4 0 0 1-8 0"/>
                         </svg>
                         Kelola Pesanan
                     </a>
-                    <a class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 font-sans text-[13px] {{ request()->routeIs('admin.komentar*') ? 'font-semibold text-white bg-[#527A53]' : 'font-medium text-white/85' }} transition-colors hover:bg-white/10 hover:text-white" href="{{ route('admin.komentar') }}" @if(request()->routeIs('admin.komentar*')) aria-current="page" @endif>
-                        <svg class="h-[18px] w-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <a class="@if (request()->routeIs('admin.produk.*', 'admin.products.*')) admin-produk-nav-link @else flex items-center gap-3 rounded-xl px-3.5 py-2.5 font-sans text-[13px] {{ request()->routeIs('admin.komentar*') ? 'font-semibold text-white bg-[#527A53]' : 'font-medium text-white/85' }} transition-colors hover:bg-white/10 hover:text-white @endif" href="{{ route('admin.komentar') }}" @if(request()->routeIs('admin.komentar*')) aria-current="page" @endif>
+                        <svg class="@if (request()->routeIs('admin.produk.*', 'admin.products.*')) admin-produk-nav-icon @else h-[18px] w-[18px] shrink-0 @endif" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
                             <path d="M13 8H7"/>
                             <path d="M17 12H7"/>
                         </svg>
                         Kelola Komentar
                     </a>
-                    <a class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 font-sans text-[13px] font-medium text-white/85 transition-colors hover:bg-white/10 hover:text-white" href="#" aria-disabled="true">
-                        <svg class="h-[18px] w-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <a class="@if (request()->routeIs('admin.produk.*', 'admin.products.*')) admin-produk-nav-link @else flex items-center gap-3 rounded-xl px-3.5 py-2.5 font-sans text-[13px] font-medium text-white/85 transition-colors hover:bg-white/10 hover:text-white @endif" href="#" aria-disabled="true">
+                        <svg class="@if (request()->routeIs('admin.produk.*', 'admin.products.*')) admin-produk-nav-icon @else h-[18px] w-[18px] shrink-0 @endif" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M3 20h18"/>
                             <rect width="3.5" height="6" x="5" y="11" rx="0.75"/>
                             <rect width="3.5" height="9" x="10.25" y="8" rx="0.75"/>
@@ -94,11 +96,11 @@
                 </nav>
             </div>
 
-            <div>
-                <div class="my-5 border-t border-white/15" aria-hidden="true"></div>
-                <nav class="space-y-1" aria-label="Tautan toko dan akun">
-                    <a class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 font-sans text-[13px] font-medium text-white/85 transition-colors hover:bg-white/10 hover:text-white" href="{{ route('katalog.index') }}">
-                        <svg class="h-[18px] w-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <div class="@if (request()->routeIs('admin.produk.*', 'admin.products.*')) admin-produk-sidebar-bottom @endif">
+                <div class="@if (request()->routeIs('admin.produk.*', 'admin.products.*')) admin-produk-divider @else my-5 border-t border-white/15 @endif" aria-hidden="true"></div>
+                <nav class="@if (request()->routeIs('admin.produk.*', 'admin.products.*')) admin-produk-nav @else space-y-1 @endif" aria-label="Tautan toko dan akun">
+                    <a class="@if (request()->routeIs('admin.produk.*', 'admin.products.*')) admin-produk-nav-link @else flex items-center gap-3 rounded-xl px-3.5 py-2.5 font-sans text-[13px] font-medium text-white/85 transition-colors hover:bg-white/10 hover:text-white @endif" href="{{ route('katalog.index') }}">
+                        <svg class="@if (request()->routeIs('admin.produk.*', 'admin.products.*')) admin-produk-nav-icon @else h-[18px] w-[18px] shrink-0 @endif" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M3 9l1.5-5h15L21 9"/>
                             <path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/>
                             <path d="M5 11.5V19a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7.5"/>
@@ -106,8 +108,8 @@
                         </svg>
                         Lihat Toko
                     </a>
-                    <a class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 font-sans text-[13px] font-medium text-white/85 transition-colors hover:bg-white/10 hover:text-white" href="{{ route('katalog.index') }}">
-                        <svg class="h-[18px] w-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <a class="@if (request()->routeIs('admin.produk.*', 'admin.products.*')) admin-produk-nav-link @else flex items-center gap-3 rounded-xl px-3.5 py-2.5 font-sans text-[13px] font-medium text-white/85 transition-colors hover:bg-white/10 hover:text-white @endif" href="{{ route('katalog.index') }}">
+                        <svg class="@if (request()->routeIs('admin.produk.*', 'admin.products.*')) admin-produk-nav-icon @else h-[18px] w-[18px] shrink-0 @endif" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M11 4h6a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6"/>
                             <path d="M15 12H4"/>
                             <path d="m8 8-4 4 4 4"/>
@@ -118,7 +120,7 @@
             </div>
         </aside>
 
-        <main class="@yield('mainClass', 'min-w-0 flex-1 px-4 py-6 font-sans sm:px-6 lg:px-10 lg:py-9')">
+        <main class="@if (request()->routeIs('admin.produk.*', 'admin.products.*')) admin-produk-main @else @yield('mainClass', 'min-w-0 flex-1 px-4 py-6 font-sans sm:px-6 lg:px-10 lg:py-9') @endif">
             @yield('content')
         </main>
     </div>

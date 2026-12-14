@@ -1,4 +1,4 @@
-<form class="komentar-form" method="POST" action="{{ $action }}">
+<form class="comment-form" method="POST" action="{{ $action }}">
     @csrf
     @if ($method !== 'POST')
         @method($method)
@@ -35,7 +35,7 @@
         </select>
     </label>
 
-    <div class="komentar-form-actions">
+    <div class="form-actions">
         <a class="form-cancel" href="{{ route('admin.komentar') }}">Batal</a>
         <button class="form-submit" type="submit">{{ $submitLabel }}</button>
     </div>
