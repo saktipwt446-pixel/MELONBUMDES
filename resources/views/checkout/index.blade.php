@@ -424,7 +424,7 @@
             </div>
         @endif
 
-        <form action="{{ route('checkout.store') }}" method="POST" id="checkout-form">
+        <form action="{{ route('checkout.store') }}" method="POST" id="checkout-form" data-subtotal="{{ (int) $subtotal }}">
             @csrf
             <div class="checkout-layout">
                 <section class="checkout-panel" aria-labelledby="recipient-heading">
@@ -600,7 +600,7 @@
             const form = document.getElementById('checkout-form');
             const shippingOutput = document.getElementById('checkout-shipping-fee');
             const totalOutput = document.getElementById('checkout-total');
-            const subtotal = @json((int) $subtotal);
+            const subtotal = form ? Number(form.dataset.subtotal) || 0 : 0;
             const formatRupiah = (amount) => `Rp${new Intl.NumberFormat('id-ID').format(amount)}`;
 
             if (!form || !shippingOutput || !totalOutput) {
