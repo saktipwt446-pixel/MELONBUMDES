@@ -29,7 +29,7 @@
                             <li class="flex flex-col gap-2 p-5 sm:flex-row sm:items-center sm:justify-between">
                                 <div>
                                     <h2 class="font-semibold text-forest-700">{{ $item['melon']->nama }}</h2>
-                                    <p class="mt-1 text-sm text-muted">{{ $item['quantity'] }} kg × Rp{{ number_format($item['melon']->harga_per_kg, 0, ',', '.') }}</p>
+                                    <p class="mt-1 text-sm text-muted">{{ $item['quantity'] }} kg × Rp{{ number_format($item['melon']->harga, 0, ',', '.') }}</p>
                                 </div>
                                 <p class="font-semibold text-forest-700">Rp{{ number_format($item['subtotal'], 0, ',', '.') }}</p>
                             </li>

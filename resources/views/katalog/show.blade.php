@@ -11,7 +11,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css'])
 </head>
-<body class="flex min-h-screen flex-col bg-detail-page font-sans text-copy antialiased">
+<body class="storefront-detail flex min-h-screen flex-col bg-detail-page font-sans text-copy antialiased">
     @include('components.storefront-header')
 
     <main class="w-full flex-1 px-4 pb-8 pt-6 sm:px-6 sm:pt-8">
@@ -26,10 +26,10 @@
                 <p class="mb-4 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800" role="status">{{ session('success') }}</p>
             @endif
 
-            <article class="rounded-2xl border border-gray-200 bg-detail-panel p-4 shadow-sm sm:p-8">
+            <article class="product-detail-card rounded-2xl border border-gray-200 bg-detail-panel p-4 shadow-sm sm:p-8">
                 <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
                     <section class="flex min-w-0 flex-col gap-4 lg:col-span-6" aria-label="Foto dan spesifikasi produk">
-                        <div class="relative aspect-4/3 overflow-hidden rounded-2xl border border-gray-200 bg-detail-image">
+                        <div class="product-image-frame relative aspect-4/3 overflow-hidden rounded-2xl border border-gray-200 bg-detail-image">
                             <img
                                 class="h-full w-full object-cover object-center"
                                 src="{{ $melon->detail_image_url ?? $melon->image_url }}"
@@ -66,7 +66,7 @@
                             </span>
                             <h1 class="mt-2 font-display text-3xl font-bold leading-tight tracking-tight text-black sm:text-[32px]">{{ $melon->nama }}</h1>
                             <p class="mt-2 flex items-baseline gap-2 border-b border-gray-200 pb-3">
-                                <span class="font-display text-3xl font-bold tracking-tight text-forest-700">Rp{{ number_format($melon->harga_per_kg, 0, ',', '.') }}</span>
+                                <span class="font-display text-3xl font-bold tracking-tight text-forest-700">Rp{{ number_format($melon->harga, 0, ',', '.') }}</span>
                                 <span class="text-sm text-gray-600">/ kg</span>
                             </p>
                             <p class="mt-3 text-sm leading-6 text-gray-600">{{ $melon->deskripsi }}</p>
@@ -102,7 +102,7 @@
                                 </div>
                                 <div class="flex h-11 items-center justify-between gap-2 rounded-xl border border-gray-200 bg-detail-summary px-3 inset-shadow-detail sm:col-span-7">
                                     <span class="text-xs text-forest-700 sm:text-sm">Estimasi Subtotal</span>
-                                    <strong class="whitespace-nowrap text-base font-semibold text-forest-700 sm:text-xl">Rp{{ number_format($melon->harga_per_kg * $quantity, 0, ',', '.') }}</strong>
+                                    <strong class="whitespace-nowrap text-base font-semibold text-forest-700 sm:text-xl">Rp{{ number_format($melon->harga * $quantity, 0, ',', '.') }}</strong>
                                 </div>
                             </div>
 
@@ -128,7 +128,7 @@
                 </div>
             </article>
 
-            <section id="comments" class="mt-6 rounded-2xl border border-detail-comments-border bg-detail-panel p-5 sm:p-8" aria-labelledby="comments-heading">
+            <section id="comments" class="product-comments mt-6 rounded-2xl border border-detail-comments-border bg-detail-panel p-5 sm:p-8" aria-labelledby="comments-heading">
                 <header class="border-b border-detail-comments-border pb-4">
                     <h2 id="comments-heading" class="font-sans text-xl font-semibold tracking-tight text-black sm:text-2xl">Komentar ({{ $comments->count() }})</h2>
                 </header>

@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\Melon;
 use App\Models\MelonComment;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Schema;
 use Tests\TestCase;
 
 class KatalogTest extends TestCase
@@ -90,6 +91,44 @@ class KatalogTest extends TestCase
             ->assertDontSee(route('produk.show', 'golden-aroma'), false)
             ->assertDontSee('<script', false)
             ->assertDontSee('<dialog', false);
+    }
+
+    public function test_storefront_price_queries_use_the_harga_column_only(): void
+    {
+        Schema::table('melons', function ($table) {
+            $table->dropColumn('harga_per_kg');
+        });
+
+        $melon = $this->createMelon([
+            'nama' => 'Melon Harga Kolom',
+            'jenis' => 'Golden Aroma',
+            'harga' => 37000,
+            'stok_kg' => 25,
+            'greenhouse' => 'Greenhouse 01',
+            'jadwal_panen' => '2026-12-07',
+            'brix' => 14.5,
+            'deskripsi' => 'Melon segar dari greenhouse.',
+            'gambar' => 'melon-golden-aroma.png',
+        ]);
+
+        $this->get(route('katalog.index', ['harga' => 'under-38', 'sort' => 'price-low']))
+            ->assertOk()
+            ->assertSee('Melon Harga Kolom')
+            ->assertSee('Rp37.000');
+
+        $this->get(route('produk.show', 'golden-aroma'))
+            ->assertOk()
+            ->assertSee('Rp37.000');
+
+        $this->get(route('melon.show', $melon))
+            ->assertOk()
+            ->assertSee('Rp37.000');
+
+        $this->withSession(['cart' => [$melon->id => 2]])
+            ->get(route('cart.index'))
+            ->assertOk()
+            ->assertSee('2 kg × Rp37.000')
+            ->assertSee('Rp74.000');
     }
 
     public function test_price_sort_and_unchecked_stock_filter_are_applied_on_the_server(): void

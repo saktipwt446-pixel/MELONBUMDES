@@ -11,12 +11,12 @@
     <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css'])
 </head>
-<body class="min-h-screen bg-page font-sans text-copy antialiased">
+<body class="storefront-catalog min-h-screen bg-page font-sans text-copy antialiased">
     @include('components.storefront-header')
 
     <main>
         <section class="px-6 pb-8 pt-8" aria-labelledby="hero-title">
-            <div class="mx-auto grid h-65 max-w-site grid-cols-1 grid-rows-1 overflow-hidden rounded-2xl bg-forest-800 md:h-70">
+            <div class="catalog-hero mx-auto grid h-65 max-w-site grid-cols-1 grid-rows-1 overflow-hidden rounded-2xl bg-forest-800 md:h-70">
                 <img class="col-start-1 row-start-1 h-full min-h-0 w-full object-cover" src="{{ asset('images/hero-greenhouse.png') }}" alt="Tanaman melon tumbuh di dalam greenhouse Desa Kebocoran" fetchpriority="high">
                 <div class="col-start-1 row-start-1 bg-hero-overlay"></div>
                 <div class="col-start-1 row-start-1 flex items-center px-6 py-8 md:px-10">
@@ -36,7 +36,7 @@
         </section>
 
         <section class="px-6 pb-8" aria-labelledby="schedule-title">
-            <div class="mx-auto grid max-w-site grid-cols-1 items-center gap-4 rounded-xl border border-panel-border bg-panel p-4 md:grid-cols-harvest md:px-6">
+            <div class="harvest-panel mx-auto grid max-w-site grid-cols-1 items-center gap-4 rounded-xl border border-panel-border bg-panel p-4 md:grid-cols-harvest md:px-6">
                 <div>
                     <h2 class="font-display text-sm font-semibold text-forest-700" id="schedule-title">Jadwal panen aktif</h2>
                     <p class="mt-1 flex items-center gap-1.5 text-xs font-medium text-success">
@@ -57,7 +57,7 @@
         </section>
 
         <section class="px-6 pb-8" aria-label="Filter katalog melon">
-            <form class="mx-auto grid max-w-site grid-cols-1 items-end gap-3 rounded-2xl border border-panel-border bg-panel p-5 shadow-filter md:grid-cols-filter-actions" id="filterForm" method="GET" action="{{ route('katalog.index') }}">
+            <form class="catalog-filter mx-auto grid max-w-site grid-cols-1 items-end gap-3 rounded-2xl border border-panel-border bg-panel p-5 shadow-filter md:grid-cols-filter-actions" id="filterForm" method="GET" action="{{ route('katalog.index') }}">
                 <label class="grid gap-2 text-xs font-semibold text-forest-700">
                     Cari Nama
                     <span class="flex h-10.5 items-center gap-3 rounded-xl border border-field-border bg-white px-3 focus-within:border-forest-700 focus-within:ring-2 focus-within:ring-forest-700/15">
@@ -114,16 +114,16 @@
 
                 <div class="grid grid-cols-1 gap-6 md:grid-cols-2" id="productGrid">
                     @foreach ($melons as $melon)
-                    <article class="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-card-border bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+                    <article class="catalog-product-card flex min-w-0 flex-col overflow-hidden rounded-2xl border border-card-border bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
                         <div class="relative w-full overflow-hidden bg-brand-surface">
-                            <img class="h-64 w-full rounded-t-2xl object-cover object-center sm:h-72" src="{{ $melon->image_url }}" alt="{{ $melon->nama }} matang di tanaman greenhouse" loading="lazy" decoding="async">
+                            <img class="catalog-product-image h-64 w-full rounded-t-2xl object-cover object-center sm:h-72" src="{{ $melon->image_url }}" alt="{{ $melon->nama }} matang di tanaman greenhouse" loading="lazy" decoding="async">
                             <span class="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-xs font-medium text-catalog-badge-text">{{ $melon->status }}</span>
                         </div>
                         <div class="flex flex-1 flex-col p-6">
                             <h3 class="font-display text-lg font-bold text-product-title">{{ $melon->nama }}</h3>
                             <p class="mt-2 text-caption leading-5 text-product-muted">{{ $melon->short_description ?? $melon->deskripsi }} • Stok: {{ $melon->stok_kg }} kg</p>
                             <div class="mt-auto pt-5">
-                                <p class="mb-3 font-bold text-gold-700"><span class="text-xl">Rp{{ number_format($melon->harga_per_kg, 0, ',', '.') }}</span> <span class="text-xs font-normal text-product-muted">/ kg</span></p>
+                                <p class="mb-3 font-bold text-gold-700"><span class="text-xl">Rp{{ number_format($melon->harga, 0, ',', '.') }}</span> <span class="text-xs font-normal text-product-muted">/ kg</span></p>
                                 <a class="flex w-2/3 items-center justify-center gap-2 rounded-lg bg-forest-700 py-2.5 text-sm font-medium text-white transition hover:bg-forest-900" href="{{ route('produk.show', \Illuminate\Support\Str::slug($melon->jenis)) }}">
                                     <svg class="size-4 fill-none stroke-current stroke-2" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10s3-4.5 8-4.5S18 10 18 10s-3 4.5-8 4.5S2 10 2 10Z"/><circle cx="10" cy="10" r="2.2"/></svg>
                                     Lihat Produk
