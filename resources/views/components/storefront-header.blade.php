@@ -31,8 +31,15 @@
         </div>
 
         <div class="d-flex align-items-center gap-3 small">
-            <span>Halo, <strong class="font-display fw-semibold text-forest-800">Tri Wahyudi</strong></span>
-            <a class="btn btn-sm exit-button border border-exit-border bg-white fw-semibold text-copy transition-color" href="{{ route('katalog.index') }}">Keluar</a>
+            @auth
+                <span>Halo, <strong class="font-display fw-semibold text-forest-800">{{ auth()->user()->name }}</strong></span>
+                <form class="mb-0" method="POST" action="{{ route('logout') }}">
+                    @csrf
+                    <button class="btn btn-sm exit-button border border-exit-border bg-white fw-semibold text-copy transition-color" type="submit">Keluar</button>
+                </form>
+            @else
+                <a class="btn btn-sm exit-button border border-exit-border bg-white fw-semibold text-copy transition-color" href="{{ route('login') }}">Masuk</a>
+            @endauth
         </div>
     </nav>
 </header>

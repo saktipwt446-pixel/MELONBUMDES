@@ -26,11 +26,11 @@ class KatalogController extends Controller
         $melons = Melon::query()
             ->when($filters['search'] ?? null, fn (Builder $query, string $search) => $query->where('nama', 'like', "%{$search}%"))
             ->when(($filters['jenis'] ?? 'all') !== 'all', fn (Builder $query) => $query->where('jenis', $filters['jenis']))
-            ->when(($filters['harga'] ?? 'all') === 'under-38', fn (Builder $query) => $query->where('harga_per_kg', '<', 38000))
-            ->when(($filters['harga'] ?? 'all') === '38-40', fn (Builder $query) => $query->whereBetween('harga_per_kg', [38000, 40000]))
+            ->when(($filters['harga'] ?? 'all') === 'under-38', fn (Builder $query) => $query->where('harga', '<', 38000))
+            ->when(($filters['harga'] ?? 'all') === '38-40', fn (Builder $query) => $query->whereBetween('harga', [38000, 40000]))
             ->when($request->boolean('stok_tersedia'), fn (Builder $query) => $query->where('stok_kg', '>', 0))
-            ->when($sort === 'price-low', fn (Builder $query) => $query->orderBy('harga_per_kg'))
-            ->when($sort === 'price-high', fn (Builder $query) => $query->orderByDesc('harga_per_kg'))
+            ->when($sort === 'price-low', fn (Builder $query) => $query->orderBy('harga'))
+            ->when($sort === 'price-high', fn (Builder $query) => $query->orderByDesc('harga'))
             ->when(! in_array($sort, ['price-low', 'price-high'], true), fn (Builder $query) => $query->orderBy('id'))
             ->get();
 
@@ -83,6 +83,7 @@ class KatalogController extends Controller
 
         $melon = Melon::query()->findOrFail($data['melon_id']);
         $cart = $request->session()->get('cart', []);
+        $cart = is_array($cart) ? $cart : [];
         $currentQuantity = (int) ($cart[$melon->id] ?? 0);
 
         if ($melon->stok_kg < 1 || $currentQuantity >= $melon->stok_kg) {
@@ -100,21 +101,62 @@ class KatalogController extends Controller
             ->with('success', "{$addedQuantity} kg {$melon->nama} ditambahkan ke keranjang.");
     }
 
+    public function updateCart(Request $request, Melon $melon): RedirectResponse
+    {
+        $cart = $request->session()->get('cart', []);
+
+        if (! is_array($cart) || ! array_key_exists($melon->id, $cart)) {
+            return back()->withErrors(['cart' => 'Produk ini tidak ada di keranjang.']);
+        }
+
+        if ($melon->stok_kg < 1) {
+            return back()->withErrors(['quantity' => 'Stok produk ini sudah tidak tersedia.']);
+        }
+
+        $data = $request->validate([
+            'quantity' => ['required', 'integer', 'min:1', 'max:'.$melon->stok_kg],
+        ]);
+
+        $cart[$melon->id] = $data['quantity'];
+        $request->session()->put('cart', $cart);
+
+        return redirect()
+            ->route('cart.index')
+            ->with('status', 'Jumlah pesanan berhasil diperbarui.');
+    }
+
+    public function removeFromCart(Request $request, Melon $melon): RedirectResponse
+    {
+        $cart = $request->session()->get('cart', []);
+
+        if (is_array($cart)) {
+            unset($cart[$melon->id]);
+            $request->session()->put('cart', $cart);
+        }
+
+        return redirect()
+            ->route('cart.index')
+            ->with('status', "{$melon->nama} dihapus dari keranjang.");
+    }
+
     public function cart(Request $request): View
     {
         $cart = $request->session()->get('cart', []);
+        $cart = is_array($cart) ? $cart : [];
         $items = Melon::query()
             ->whereIn('id', array_keys($cart))
             ->get()
             ->map(fn (Melon $melon) => [
                 'melon' => $melon,
                 'quantity' => (int) $cart[$melon->id],
-                'subtotal' => $melon->harga_per_kg * (int) $cart[$melon->id],
+                'subtotal' => $melon->harga * (int) $cart[$melon->id],
+                'sku' => sprintf('MG-%04d', $melon->id),
             ]);
 
         return view('katalog.cart', [
             'items' => $items,
             'total' => $items->sum('subtotal'),
+            'totalWeight' => $items->sum('quantity'),
         ]);
     }
 

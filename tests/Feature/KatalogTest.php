@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\Melon;
 use App\Models\MelonComment;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Schema;
 use Tests\TestCase;
 
 class KatalogTest extends TestCase
@@ -90,6 +91,46 @@ class KatalogTest extends TestCase
             ->assertDontSee(route('produk.show', 'golden-aroma'), false)
             ->assertSee('https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js', false)
             ->assertDontSee('<dialog', false);
+    }
+
+    public function test_storefront_price_queries_use_the_harga_column_only(): void
+    {
+        Schema::table('melons', function ($table) {
+            $table->dropColumn('harga_per_kg');
+        });
+
+        $melon = $this->createMelon([
+            'nama' => 'Melon Harga Kolom',
+            'jenis' => 'Golden Aroma',
+            'harga' => 37000,
+            'stok_kg' => 25,
+            'greenhouse' => 'Greenhouse 01',
+            'jadwal_panen' => '2026-12-07',
+            'brix' => 14.5,
+            'deskripsi' => 'Melon segar dari greenhouse.',
+            'gambar' => 'melon-golden-aroma.png',
+        ]);
+
+        $this->get(route('katalog.index', ['harga' => 'under-38', 'sort' => 'price-low']))
+            ->assertOk()
+            ->assertSee('Melon Harga Kolom')
+            ->assertSee('Rp37.000');
+
+        $this->get(route('produk.show', 'golden-aroma'))
+            ->assertOk()
+            ->assertSee('Rp37.000');
+
+        $this->get(route('melon.show', $melon))
+            ->assertOk()
+            ->assertSee('Rp37.000');
+
+        $this->withSession(['cart' => [$melon->id => 2]])
+            ->get(route('cart.index'))
+            ->assertOk()
+            ->assertSee(sprintf('MG-%04d', $melon->id))
+            ->assertSee('2 kg')
+            ->assertSee('Rp37.000')
+            ->assertSee('Rp74.000');
     }
 
     public function test_price_sort_and_unchecked_stock_filter_are_applied_on_the_server(): void
@@ -197,9 +238,53 @@ class KatalogTest extends TestCase
         $this->get(route('cart.index'))
             ->assertOk()
             ->assertSee('Keranjang, 3 produk', false)
-            ->assertSee('3 kg × Rp37.000')
+            ->assertSee('3 kg')
+            ->assertSee('Rp37.000')
             ->assertSee('Rp111.000')
             ->assertSee('https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js', false);
+    }
+
+    public function test_cart_quantity_can_be_updated_and_totals_are_recalculated(): void
+    {
+        $this->withSession(['cart' => [$this->golden->id => 3]])
+            ->patch(route('cart.update', $this->golden), ['quantity' => 5])
+            ->assertRedirect(route('cart.index'))
+            ->assertSessionHas('cart', [$this->golden->id => 5]);
+
+        $this->get(route('cart.index'))
+            ->assertOk()
+            ->assertSee('5 kg')
+            ->assertSee('Rp185.000')
+            ->assertSee('MG-0001');
+    }
+
+    public function test_cart_quantity_update_rejects_quantities_above_stock(): void
+    {
+        $this->from(route('cart.index'))
+            ->withSession(['cart' => [$this->golden->id => 3]])
+            ->patch(route('cart.update', $this->golden), ['quantity' => $this->golden->stok_kg + 1])
+            ->assertRedirect(route('cart.index'))
+            ->assertSessionHasErrors('quantity')
+            ->assertSessionHas('cart', [$this->golden->id => 3]);
+    }
+
+    public function test_customer_can_remove_a_cart_item(): void
+    {
+        $this->withSession(['cart' => [
+            $this->golden->id => 3,
+            $this->honey->id => 2,
+        ]])
+            ->delete(route('cart.destroy', $this->golden))
+            ->assertRedirect(route('cart.index'))
+            ->assertSessionHas('cart', [$this->honey->id => 2]);
+
+        $this->get(route('cart.index'))
+            ->assertOk()
+            ->assertDontSee('SKU: MG-0001')
+            ->assertSee('Melon Honey Globe')
+            ->assertSee('SKU: MG-0002')
+            ->assertSee('2 kg')
+            ->assertSee('Rp80.000');
     }
 
     public function test_honey_globe_can_be_added_to_the_session_cart(): void
@@ -216,7 +301,8 @@ class KatalogTest extends TestCase
         $this->get(route('cart.index'))
             ->assertOk()
             ->assertSee('Keranjang, 3 produk', false)
-            ->assertSee('3 kg × Rp40.000')
+            ->assertSee('3 kg')
+            ->assertSee('Rp40.000')
             ->assertSee('Rp120.000');
     }
 

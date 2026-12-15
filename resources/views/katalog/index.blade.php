@@ -29,7 +29,7 @@
                             </svg>
                             Panen Langsung Greenhouse Desa Kebocoran
                         </p>
-                        <h1 class="font-display fs-2 fw-bold lh-sm text-white">Melon Premium Segar Siap Kirim dari Kebun Hidroponik</h1>
+                        <h1 class="font-display fs-2 fw-bold lh-sm text-white" id="hero-title">Melon Premium Segar Siap Kirim dari Kebun Hidroponik</h1>
                         <p class="mt-3 mb-0 hero-subtitle">Pesan hasil panen Golden Aroma dan Honey Globe dengan timbangan akurat per kilogram.</p>
                     </div>
                 </div>
@@ -64,50 +64,50 @@
         <section class="container pb-4" aria-label="Filter katalog melon">
             <form class="filter-panel rounded-4 border border-panel-border bg-panel p-3 p-md-4 shadow-filter" id="filterForm" method="GET" action="{{ route('katalog.index') }}">
                 <div class="row g-3 align-items-end">
-                <label class="col-12 col-md-6 col-lg-3 d-grid gap-2 small fw-semibold text-forest-700">
-                    Cari Nama
-                    <span class="d-flex align-items-center gap-2 rounded-3 border border-field-border bg-white px-3 filter-search-control">
-                        <svg class="flex-shrink-0 text-secondary" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
-                        <input class="form-control border-0 bg-transparent text-forest-700 filter-search-input" id="searchInput" name="search" type="search" value="{{ request('search') }}" placeholder="Contoh: Golden Aroma" autocomplete="off">
-                    </span>
-                </label>
-                <label class="col-12 col-sm-6 col-lg-2 d-grid gap-2 small fw-semibold text-forest-700" for="typeFilter">
-                    Jenis
-                    <select class="form-select border-field-border text-forest-700 filter-select" id="typeFilter" name="jenis">
-                        <option value="all" @selected(request('jenis', 'all') === 'all')>Semua Jenis</option>
-                        <option value="Golden Aroma" @selected(request('jenis') === 'Golden Aroma')>Golden Aroma</option>
-                        <option value="Honey Globe" @selected(request('jenis') === 'Honey Globe')>Honey Globe</option>
-                    </select>
-                </label>
-                <label class="col-12 col-sm-6 col-lg-2 d-grid gap-2 small fw-semibold text-forest-700" for="sortFilter">
-                    Urutkan
-                    <select class="form-select border-field-border text-forest-700 filter-select" id="sortFilter" name="sort">
-                        <option value="newest" @selected(request('sort', 'newest') === 'newest')>Panen Terbaru</option>
-                        <option value="price-low" @selected(request('sort') === 'price-low')>Harga Terendah</option>
-                        <option value="price-high" @selected(request('sort') === 'price-high')>Harga Tertinggi</option>
-                    </select>
-                </label>
-                <label class="col-12 col-sm-6 col-lg-2 d-grid gap-2 small fw-semibold text-forest-700" for="priceFilter">
-                    Rentang Harga
-                    <select class="form-select border-field-border text-forest-700 filter-select" id="priceFilter" name="harga">
-                        <option value="all" @selected(request('harga', 'all') === 'all')>Semua Harga</option>
-                        <option value="under-38" @selected(request('harga') === 'under-38')>Di bawah Rp38.000</option>
-                        <option value="38-40" @selected(request('harga') === '38-40')>Rp38.000–Rp40.000</option>
-                    </select>
-                </label>
-                <label class="col-12 col-sm-6 col-lg-1 d-flex align-items-center gap-2 pb-2 small fw-medium text-forest-700 stock-toggle-label">
-                    <input type="hidden" name="stok_tersedia" value="0">
-                    <input class="stock-toggle-input" id="stockToggle" name="stok_tersedia" type="checkbox" value="1" @checked(request('stok_tersedia', '1') === '1')>
-                    <svg class="flex-shrink-0 stock-toggle-icon" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
-                        <circle cx="10" cy="10" r="9" />
-                        <path d="m5.4 10.1 3 3 6.2-6.2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" />
-                    </svg>
-                    <span class="text-nowrap">Stok Tersedia</span>
-                </label>
-                <div class="col-12 col-sm-6 col-lg-2 d-flex align-items-center gap-3 pb-2">
-                    <button class="btn btn-forest btn-sm" type="submit">Terapkan</button>
-                    <a class="small fw-medium text-muted text-decoration-none hover-forest" href="{{ route('katalog.index') }}">Reset</a>
-                </div>
+                    <label class="col-12 col-md-6 col-lg-3 d-grid gap-2 small fw-semibold text-forest-700">
+                        Cari Nama
+                        <span class="d-flex align-items-center gap-2 rounded-3 border border-field-border bg-white px-3 filter-search-control">
+                            <svg class="flex-shrink-0 text-secondary" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+                            <input class="form-control border-0 bg-transparent text-forest-700 filter-search-input" id="searchInput" name="search" type="search" value="{{ request('search') }}" placeholder="Contoh: Golden Aroma" autocomplete="off">
+                        </span>
+                    </label>
+                    <label class="col-12 col-sm-6 col-lg-2 d-grid gap-2 small fw-semibold text-forest-700" for="typeFilter">
+                        Jenis
+                        <select class="form-select border-field-border text-forest-700 filter-select" id="typeFilter" name="jenis">
+                            <option value="all" @selected(request('jenis', 'all') === 'all')>Semua Jenis</option>
+                            <option value="Golden Aroma" @selected(request('jenis') === 'Golden Aroma')>Golden Aroma</option>
+                            <option value="Honey Globe" @selected(request('jenis') === 'Honey Globe')>Honey Globe</option>
+                        </select>
+                    </label>
+                    <label class="col-12 col-sm-6 col-lg-2 d-grid gap-2 small fw-semibold text-forest-700" for="sortFilter">
+                        Urutkan
+                        <select class="form-select border-field-border text-forest-700 filter-select" id="sortFilter" name="sort">
+                            <option value="newest" @selected(request('sort', 'newest') === 'newest')>Panen Terbaru</option>
+                            <option value="price-low" @selected(request('sort') === 'price-low')>Harga Terendah</option>
+                            <option value="price-high" @selected(request('sort') === 'price-high')>Harga Tertinggi</option>
+                        </select>
+                    </label>
+                    <label class="col-12 col-sm-6 col-lg-2 d-grid gap-2 small fw-semibold text-forest-700" for="priceFilter">
+                        Rentang Harga
+                        <select class="form-select border-field-border text-forest-700 filter-select" id="priceFilter" name="harga">
+                            <option value="all" @selected(request('harga', 'all') === 'all')>Semua Harga</option>
+                            <option value="under-38" @selected(request('harga') === 'under-38')>Di bawah Rp38.000</option>
+                            <option value="38-40" @selected(request('harga') === '38-40')>Rp38.000–Rp40.000</option>
+                        </select>
+                    </label>
+                    <label class="col-12 col-sm-6 col-lg-1 d-flex align-items-center gap-2 pb-2 small fw-medium text-forest-700 stock-toggle-label">
+                        <input type="hidden" name="stok_tersedia" value="0">
+                        <input class="stock-toggle-input" id="stockToggle" name="stok_tersedia" type="checkbox" value="1" @checked(request('stok_tersedia', '1') === '1')>
+                        <svg class="flex-shrink-0 stock-toggle-icon" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+                            <circle cx="10" cy="10" r="9" />
+                            <path d="m5.4 10.1 3 3 6.2-6.2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" />
+                        </svg>
+                        <span class="text-nowrap">Stok Tersedia</span>
+                    </label>
+                    <div class="col-12 col-sm-6 col-lg-2 d-flex align-items-center gap-3 pb-2">
+                        <button class="btn btn-forest btn-sm" type="submit">Terapkan</button>
+                        <a class="small fw-medium text-muted text-decoration-none hover-forest" href="{{ route('katalog.index') }}">Reset</a>
+                    </div>
                 </div>
             </form>
         </section>
