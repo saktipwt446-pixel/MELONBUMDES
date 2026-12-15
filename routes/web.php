@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AdminProdukController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\KatalogController;
 use Illuminate\Support\Facades\Route;
 
@@ -13,6 +14,8 @@ Route::get('/keranjang', [KatalogController::class, 'cart'])->name('cart.index')
 Route::post('/keranjang', [KatalogController::class, 'addToCart'])->name('cart.store');
 Route::patch('/keranjang/{melon}', [KatalogController::class, 'updateCart'])->name('cart.update');
 Route::delete('/keranjang/{melon}', [KatalogController::class, 'removeFromCart'])->name('cart.destroy');
+Route::get('/checkout', [CheckoutController::class, 'show'])->name('checkout.show');
+Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
 
 Route::get('/admin', fn () => redirect()->route('admin.produk.index'))->name('admin');
 Route::get('/admin/products/create', [AdminProdukController::class, 'create'])->name('admin.products.create');
