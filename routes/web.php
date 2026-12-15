@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AdminProdukController;
+use App\Http\Controllers\AuthController;
 use App\Http\Controllers\KatalogController;
 use Illuminate\Support\Facades\Route;
 
@@ -18,3 +19,22 @@ Route::resource('/admin/produk', AdminProdukController::class)
     ->parameters(['produk' => 'produk'])
     ->except(['show'])
     ->names('admin.produk');
+
+    // AUTHENTICATION
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [AuthController::class, 'showLogin'])
+        ->name('login');
+
+    Route::post('/login', [AuthController::class, 'login'])
+        ->name('login.process');
+
+    Route::get('/register', [AuthController::class, 'showRegister'])
+        ->name('register');
+
+    Route::post('/register', [AuthController::class, 'register'])
+        ->name('register.process');
+});
+
+Route::post('/logout', [AuthController::class, 'logout'])
+    ->middleware('auth')
+    ->name('logout');
