@@ -73,7 +73,7 @@ class KatalogTest extends TestCase
         ]);
     }
 
-    public function test_catalog_filters_on_the_server_and_renders_without_javascript(): void
+    public function test_catalog_filters_on_the_server_and_loads_bootstrap_without_inline_javascript(): void
     {
         $response = $this->get(route('katalog.index', [
             'search' => 'Honey',
@@ -89,7 +89,7 @@ class KatalogTest extends TestCase
             ->assertSee('value="Honey Globe" selected', false)
             ->assertSee(route('produk.show', 'honey-globe'), false)
             ->assertDontSee(route('produk.show', 'golden-aroma'), false)
-            ->assertDontSee('<script', false)
+            ->assertSee('https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js', false)
             ->assertDontSee('<dialog', false);
     }
 
@@ -196,7 +196,7 @@ class KatalogTest extends TestCase
             ->assertSee('10 Des 2026')
             ->assertSee('Melon unggulan hasil budidaya hidroponik Greenhouse 02 BUMDes Berseri Desa Kebocoran.')
             ->assertSee('src="'.asset('images/melon-honey-globe-detail.jpeg').'"', false)
-            ->assertDontSee('<script', false)
+            ->assertSee('https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js', false)
             ->assertDontSee('onclick=', false)
             ->assertDontSee('onchange=', false);
 
@@ -223,7 +223,7 @@ class KatalogTest extends TestCase
             ->assertSee('10 Des 2026')
             ->assertSee('Katalog Melon')
             ->assertSee('Keranjang')
-            ->assertDontSee('<script', false)
+            ->assertSee('https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js', false)
             ->assertDontSee('onclick=', false)
             ->assertDontSee('onchange=', false);
     }
@@ -241,7 +241,7 @@ class KatalogTest extends TestCase
             ->assertSee('3 kg')
             ->assertSee('Rp37.000')
             ->assertSee('Rp111.000')
-            ->assertDontSee('<script', false);
+            ->assertSee('https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js', false);
     }
 
     public function test_cart_quantity_can_be_updated_and_totals_are_recalculated(): void

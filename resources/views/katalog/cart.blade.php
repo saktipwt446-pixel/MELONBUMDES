@@ -8,6 +8,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('css/custom.css') }}">
     @vite(['resources/css/app.css'])
     <style>
         .cart-layout {
@@ -92,7 +94,7 @@
         }
     </style>
 </head>
-<body class="flex min-h-screen flex-col bg-page font-sans text-copy antialiased">
+<body class="d-flex min-vh-100 flex-column bg-page font-sans text-copy">
     @include('components.storefront-header')
 
     <main class="w-full flex-1 px-4 py-6 sm:px-6 sm:py-8">
@@ -226,5 +228,6 @@
     </main>
 
     @include('components.storefront-footer')
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

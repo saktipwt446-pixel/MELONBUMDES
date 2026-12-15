@@ -10,7 +10,7 @@ class AdminProdukTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_admin_product_pages_render_without_javascript(): void
+    public function test_admin_product_pages_load_bootstrap_without_inline_javascript(): void
     {
         $melon = Melon::query()->create($this->productData([
             'gambar' => 'melon-golden-aroma.png',
@@ -23,14 +23,14 @@ class AdminProdukTest extends TestCase
             ->assertSee('Rp39.000')
             ->assertSee(route('admin.produk.index', ['confirm_delete' => $melon->id]), false)
             ->assertDontSee('role="dialog"', false)
-            ->assertDontSee('<script', false)
+            ->assertSee('https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js', false)
             ->assertDontSee('onclick=', false);
 
         $this->get(route('admin.produk.create'))
             ->assertOk()
             ->assertSee('name="tingkat_manis"', false)
             ->assertSee('name="gambar"', false)
-            ->assertDontSee('<script', false)
+            ->assertSee('https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js', false)
             ->assertDontSee('onclick=', false);
 
         $this->get(route('admin.products.create'))
@@ -43,7 +43,7 @@ class AdminProdukTest extends TestCase
             ->assertSee('name="_method" value="DELETE"', false)
             ->assertSee('Jadwal Mendatang')
             ->assertDontSee('value="Habis"', false)
-            ->assertDontSee('<script', false)
+            ->assertSee('https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js', false)
             ->assertDontSee('onclick=', false);
     }
 
@@ -61,7 +61,7 @@ class AdminProdukTest extends TestCase
             ->assertSee(route('admin.produk.destroy', $melon), false)
             ->assertSee('name="_method" value="DELETE"', false)
             ->assertSee(route('admin.produk.index'), false)
-            ->assertDontSee('<script', false)
+            ->assertSee('https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js', false)
             ->assertDontSee('onclick=', false);
     }
 
