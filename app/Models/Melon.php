@@ -66,6 +66,11 @@ class Melon extends Model
         return $this->hasMany(Komentar::class, 'melon_id');
     }
 
+    public function stockMutations(): HasMany
+    {
+        return $this->hasMany(StockMutation::class);
+    }
+
     private function imagePath(string $path): string
     {
         return str_starts_with($path, 'images/') ? $path : 'images/'.$path;

@@ -2,5 +2,9 @@
   "my-mcp-server-7dfaa837": {
     "url": "https://mcp.figma.com/mcp",
     "type": "http"
+  },
+  "my-mcp-server-a305c1d1": {
+    "url": "https://mcp.figma.com/mcp",
+    "type": "http"
   }
 }
