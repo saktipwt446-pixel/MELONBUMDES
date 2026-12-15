@@ -218,8 +218,7 @@
                                 </div>
                             </div>
                         </dl>
-                        <button class="mt-5 w-full cursor-not-allowed rounded-lg bg-forest-700 px-4 py-3 text-sm font-bold text-white opacity-70" type="button" disabled aria-describedby="checkout-note">Lanjut ke Checkout <span aria-hidden="true">→</span></button>
-                        <p class="mt-2 text-center text-xs text-muted" id="checkout-note">Checkout belum tersedia.</p>
+                        <a class="mt-5 flex w-full items-center justify-center gap-2 rounded-lg bg-forest-700 px-4 py-3 text-sm font-bold text-white transition hover:bg-forest-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest-700" href="{{ route('checkout.show') }}">Lanjut ke Checkout <span aria-hidden="true">→</span></a>
                     </aside>
                 </div>
             @endif
