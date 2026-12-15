@@ -45,6 +45,17 @@ class Melon extends Model
         return $path ? asset($this->imagePath($path)) : null;
     }
 
+    public function getCartImageUrlAttribute(): string
+    {
+        $detail = $this->attributes['detail_image_url'] ?? null;
+
+        if (!empty($detail)) {
+            return asset($this->imagePath((string) $detail));
+        }
+
+        return $this->image_url;
+    }
+
     public function getHargaPerKgAttribute(): int
     {
         return (int) ($this->attributes['harga'] ?? 0);

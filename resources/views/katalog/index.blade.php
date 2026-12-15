@@ -95,18 +95,20 @@
                             <option value="38-40" @selected(request('harga') === '38-40')>Rp38.000–Rp40.000</option>
                         </select>
                     </label>
-                    <label class="col-12 col-sm-6 col-lg-1 d-flex align-items-center gap-2 pb-2 small fw-medium text-forest-700 stock-toggle-label">
-                        <input type="hidden" name="stok_tersedia" value="0">
-                        <input class="stock-toggle-input" id="stockToggle" name="stok_tersedia" type="checkbox" value="1" @checked(request('stok_tersedia', '1') === '1')>
-                        <svg class="flex-shrink-0 stock-toggle-icon" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
-                            <circle cx="10" cy="10" r="9" />
-                            <path d="m5.4 10.1 3 3 6.2-6.2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" />
-                        </svg>
-                        <span class="text-nowrap">Stok Tersedia</span>
-                    </label>
-                    <div class="col-12 col-sm-6 col-lg-2 d-flex align-items-center gap-3 pb-2">
-                        <button class="btn btn-forest btn-sm" type="submit">Terapkan</button>
-                        <a class="small fw-medium text-muted text-decoration-none hover-forest" href="{{ route('katalog.index') }}">Reset</a>
+                    <div class="col-12 col-lg-3 d-flex flex-nowrap align-items-center justify-content-between justify-content-lg-start gap-3 filter-actions-col">
+                        <label class="d-flex align-items-center gap-2 mb-0 small fw-medium text-forest-700 stock-toggle-label flex-shrink-0">
+                            <input type="hidden" name="stok_tersedia" value="0">
+                            <input class="stock-toggle-input" id="stockToggle" name="stok_tersedia" type="checkbox" value="1" @checked(request('stok_tersedia', '1') === '1')>
+                            <svg class="flex-shrink-0 stock-toggle-icon" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+                                <circle cx="10" cy="10" r="9" />
+                                <path d="m5.4 10.1 3 3 6.2-6.2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" />
+                            </svg>
+                            <span class="text-nowrap">Stok Tersedia</span>
+                        </label>
+                        <div class="d-flex align-items-center gap-3 flex-shrink-0">
+                            <button class="btn btn-forest btn-sm" type="submit">Terapkan</button>
+                            <a class="small fw-medium text-muted text-decoration-none hover-forest text-nowrap" href="{{ route('katalog.index') }}">Reset</a>
+                        </div>
                     </div>
                 </div>
             </form>

@@ -6,15 +6,15 @@
 </div>
 
 <header class="border-bottom border-navbar-border bg-brand-surface">
-    <nav class="site-container d-flex flex-wrap align-items-center justify-content-between gap-3 px-4 py-3" aria-label="Navigasi utama">
-        <a class="d-flex align-items-center gap-3 rounded-3 text-forest-700 text-decoration-none transition-color hover-forest-dark" href="{{ route('katalog.index') }}" aria-label="Melon Golden, halaman utama">
+    <nav class="site-container d-flex flex-wrap flex-sm-nowrap align-items-center justify-content-between gap-3 px-4 py-3" aria-label="Navigasi utama">
+        <a class="d-flex flex-shrink-0 align-items-center gap-3 rounded-3 text-forest-700 text-decoration-none transition-color hover-forest-dark" href="{{ route('katalog.index') }}" aria-label="Melon Golden, halaman utama">
             <span class="brand-logo d-flex flex-shrink-0 align-items-center justify-content-center overflow-hidden rounded-4 border border-neutral-soft bg-white">
                 <img class="h-100 w-100 logo-image-scale object-fit-contain" src="{{ asset('images/logo-melon-golden.jpeg') }}" alt="Logo Melon Golden">
             </span>
-            <span class="font-baloo navbar-brand-size fw-bolder lh-1 letter-spacing-tight text-brand-title">Melon Golden</span>
+            <span class="font-baloo navbar-brand-size fw-bolder lh-1 letter-spacing-tight text-brand-title text-nowrap">Melon Golden</span>
         </a>
 
-        <div class="order-3 d-flex w-100 align-items-center justify-content-center gap-4 order-sm-0 w-sm-auto">
+        <div class="order-3 d-flex w-100 align-items-center justify-content-center gap-4 order-sm-0 w-sm-auto text-nowrap">
             <a @class([
                 'border-bottom border-2 px-1 py-2 small fw-bold text-decoration-none transition-color',
                 'store-nav-active' => ! request()->routeIs('cart.index'),
@@ -30,7 +30,7 @@
             </a>
         </div>
 
-        <div class="d-flex align-items-center gap-3 small">
+        <div class="d-flex flex-shrink-0 align-items-center gap-3 small text-nowrap ms-sm-auto">
             @auth
                 <span>Halo, <strong class="font-display fw-semibold text-forest-800">{{ auth()->user()->name }}</strong></span>
                 <form class="mb-0" method="POST" action="{{ route('logout') }}">

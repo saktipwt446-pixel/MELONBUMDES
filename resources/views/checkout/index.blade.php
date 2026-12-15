@@ -8,8 +8,89 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    @vite(['resources/css/app.css'])
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('css/custom.css') }}">
     <style>
+        body {
+            background-color: #f7f7f0 !important;
+            color: #2d3a2e !important;
+            font-family: Inter, ui-sans-serif, system-ui, sans-serif !important;
+        }
+
+        .storefront-topbar {
+            background-color: #315c35 !important;
+            color: #ffffff !important;
+        }
+
+        .storefront-topbar,
+        .storefront-topbar p,
+        .storefront-topbar a,
+        .storefront-topbar span {
+            color: #ffffff !important;
+        }
+
+        header.border-bottom {
+            background-color: #ecf0e4 !important;
+            border-color: #d8dfce !important;
+        }
+
+        header nav {
+            display: flex !important;
+            flex-wrap: wrap !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            gap: 1rem !important;
+        }
+
+        header nav > div {
+            display: flex !important;
+            align-items: center !important;
+            width: auto !important;
+            gap: 1rem !important;
+        }
+
+        .brand-logo {
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            width: 40px !important;
+            height: 40px !important;
+            min-width: 40px !important;
+            max-width: 40px !important;
+            min-height: 40px !important;
+            max-height: 40px !important;
+            overflow: hidden !important;
+            border-radius: 12px !important;
+            background-color: #ffffff !important;
+        }
+
+        .brand-logo img,
+        .logo-image-scale {
+            display: block !important;
+            width: 100% !important;
+            height: 100% !important;
+            max-width: 100% !important;
+            max-height: 100% !important;
+            object-fit: contain !important;
+            transform: none !important;
+        }
+
+        .cart-count {
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            width: 20px !important;
+            height: 20px !important;
+            min-width: 20px !important;
+            max-width: 20px !important;
+            min-height: 20px !important;
+            max-height: 20px !important;
+            border-radius: 9999px !important;
+            background-color: #7f4f24 !important;
+            color: #ffffff !important;
+            font-size: 11px !important;
+        }
+
         .checkout-main {
             width: 100%;
             max-width: 1180px;
@@ -29,6 +110,7 @@
             margin: 0;
             color: #1e3f20;
             font-size: 1.75rem;
+            font-weight: 700;
         }
 
         .checkout-heading p {
@@ -94,6 +176,7 @@
             margin: 0 0 1rem;
             color: #1e3f20;
             font-size: 1rem;
+            font-weight: 700;
         }
 
         .checkout-fields {
@@ -319,10 +402,10 @@
         }
     </style>
 </head>
-<body class="flex min-h-screen flex-col bg-page font-sans text-copy antialiased">
+<body class="d-flex min-vh-100 flex-column bg-page font-sans text-copy">
     @include('components.storefront-header')
 
-    <main class="checkout-main flex-1">
+    <main class="checkout-main flex-grow-1">
         <header class="checkout-heading">
             <div>
                 <h1>Checkout</h1>
@@ -510,18 +593,23 @@
     </main>
 
     @include('components.storefront-footer')
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
     <script>
         (() => {
             const form = document.getElementById('checkout-form');
             const shippingOutput = document.getElementById('checkout-shipping-fee');
             const totalOutput = document.getElementById('checkout-total');
-            const subtotal = {{ $subtotal }};
+            const subtotal = @json((int) $subtotal);
             const formatRupiah = (amount) => `Rp${new Intl.NumberFormat('id-ID').format(amount)}`;
+
+            if (!form || !shippingOutput || !totalOutput) {
+                return;
+            }
 
             form.querySelectorAll('input[name="shipping_method"]').forEach((input) => {
                 input.addEventListener('change', () => {
-                    const fee = Number(input.dataset.shippingFee);
+                    const fee = Number(input.dataset.shippingFee) || 0;
                     shippingOutput.textContent = formatRupiah(fee);
                     totalOutput.textContent = formatRupiah(subtotal + fee);
                 });

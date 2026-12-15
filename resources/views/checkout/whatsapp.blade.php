@@ -10,6 +10,171 @@
     <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css'])
     <style>
+        body {
+            background-color: #f7f7f0 !important;
+            color: #2d3a2e !important;
+            font-family: Inter, ui-sans-serif, system-ui, sans-serif !important;
+            margin: 0 !important;
+        }
+
+        .storefront-topbar {
+            background-color: #315c35 !important;
+            color: #ffffff !important;
+            padding: 0.5rem 1.5rem !important;
+            font-size: 0.8125rem !important;
+        }
+
+        .storefront-topbar,
+        .storefront-topbar p,
+        .storefront-topbar a,
+        .storefront-topbar span {
+            color: #ffffff !important;
+            margin: 0 !important;
+        }
+
+        .storefront-topbar .site-container {
+            display: flex !important;
+            flex-direction: row !important;
+            flex-wrap: wrap !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            gap: 0.5rem 1.5rem !important;
+        }
+
+        .site-container {
+            width: 100% !important;
+            max-width: 71.25rem !important;
+            margin-inline: auto !important;
+        }
+
+        header.border-bottom {
+            background-color: #ecf0e4 !important;
+            border-bottom: 1px solid #d8dfce !important;
+        }
+
+        header nav.site-container {
+            display: flex !important;
+            flex-direction: row !important;
+            flex-wrap: nowrap !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            gap: 1rem !important;
+            padding: 0.75rem 1.5rem !important;
+        }
+
+        header nav.site-container > a {
+            display: inline-flex !important;
+            flex-direction: row !important;
+            align-items: center !important;
+            gap: 0.75rem !important;
+            flex-shrink: 0 !important;
+            text-decoration: none !important;
+            border: 0 !important;
+            background: transparent !important;
+        }
+
+        header nav.site-container > div {
+            display: inline-flex !important;
+            flex-direction: row !important;
+            align-items: center !important;
+            width: auto !important;
+            flex-shrink: 0 !important;
+            order: 0 !important;
+            gap: 1.25rem !important;
+        }
+
+        header nav.site-container > div a {
+            border-top: 0 !important;
+            border-left: 0 !important;
+            border-right: 0 !important;
+            border-bottom-style: solid !important;
+            border-bottom-width: 2px !important;
+            background: transparent !important;
+            box-shadow: none !important;
+            padding-left: 0.25rem !important;
+            padding-right: 0.25rem !important;
+        }
+
+        header nav.site-container > div a.store-nav-inactive,
+        header nav.site-container > div a.store-nav-inactive:hover,
+        header nav.site-container > div a.store-nav-inactive:focus,
+        header nav.site-container > div a.store-nav-inactive:active {
+            border-bottom-color: transparent !important;
+        }
+
+        header nav.site-container > div a.store-nav-active,
+        header nav.site-container > div a.store-nav-active:hover,
+        header nav.site-container > div a.store-nav-active:focus,
+        header nav.site-container > div a.store-nav-active:active {
+            border-bottom-color: #1e3f20 !important;
+        }
+
+        header nav.site-container > div:last-child {
+            gap: 0.75rem !important;
+        }
+
+        header nav.site-container button.exit-button {
+            border: 1px solid #cfd7c5 !important;
+            background-color: #ffffff !important;
+            color: #2d3a2e !important;
+            border-radius: 0.375rem !important;
+            padding: 0.25rem 0.65rem !important;
+            font-size: 0.8125rem !important;
+            font-weight: 600 !important;
+            line-height: 1.25 !important;
+        }
+
+        .brand-logo {
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            width: 40px !important;
+            height: 40px !important;
+            min-width: 40px !important;
+            max-width: 40px !important;
+            min-height: 40px !important;
+            max-height: 40px !important;
+            overflow: hidden !important;
+            border-radius: 12px !important;
+            background-color: #ffffff !important;
+            border: 1px solid #dce0d9 !important;
+        }
+
+        .brand-logo img,
+        .logo-image-scale {
+            display: block !important;
+            width: 100% !important;
+            height: 100% !important;
+            object-fit: contain !important;
+            transform: none !important;
+        }
+
+        .cart-count {
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            width: 20px !important;
+            height: 20px !important;
+            min-width: 20px !important;
+            min-height: 20px !important;
+            border-radius: 9999px !important;
+            background-color: #7f4f24 !important;
+            color: #ffffff !important;
+            font-size: 11px !important;
+        }
+
+        @media (max-width: 640px) {
+            header nav.site-container {
+                flex-wrap: wrap !important;
+            }
+
+            header nav.site-container > div:nth-of-type(1) {
+                order: 3 !important;
+                width: 100% !important;
+                justify-content: center !important;
+            }
+        }
+
         .whatsapp-main {
             display: grid;
             flex: 1;
@@ -49,6 +214,7 @@
             margin: 0;
             color: #194533;
             font-size: 1.45rem;
+            font-weight: 700;
             line-height: 1.3;
         }
 
@@ -147,6 +313,7 @@
 
         .whatsapp-action:hover {
             background: #3f732b;
+            color: #fff;
         }
 
         .whatsapp-action:focus-visible {

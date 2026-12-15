@@ -119,4 +119,17 @@ h1{font-size:32px;letter-spacing:-.02em}
   .filter select { width: 180px; flex-shrink: 0; }
   .filter .search { width: 288px; min-width: 0; flex-shrink: 1; }
   .filter .search input { min-width: 0; }
+
+.form-page{max-width:none;margin:0}
+.form-page h1{margin:8px 0 16px}
+.form-preview{max-width:none;display:flex;flex-direction:column;gap:6px;margin-bottom:16px;padding:20px 24px;border:1px solid #DFE2DC}
+.form-preview p{margin:0}
+.comment-form{border:1px solid #DFE2DC}
+
+.delete-confirmation{max-width:440px;margin:18vh auto 0;padding:24px;border-radius:16px;box-shadow:0 12px 32px rgba(0,0,0,.16)}
+.delete-confirmation h1{margin:0 0 12px;font-size:20px;font-weight:600}
+.delete-confirmation p{margin:0 0 8px;color:#526055}
+.delete-confirmation .warning{color:#B42318}
+.delete-confirmation .form-actions{margin-top:16px}
+
 }
