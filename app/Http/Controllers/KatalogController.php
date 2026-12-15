@@ -83,6 +83,7 @@ class KatalogController extends Controller
 
         $melon = Melon::query()->findOrFail($data['melon_id']);
         $cart = $request->session()->get('cart', []);
+        $cart = is_array($cart) ? $cart : [];
         $currentQuantity = (int) ($cart[$melon->id] ?? 0);
 
         if ($melon->stok_kg < 1 || $currentQuantity >= $melon->stok_kg) {
@@ -100,9 +101,48 @@ class KatalogController extends Controller
             ->with('success', "{$addedQuantity} kg {$melon->nama} ditambahkan ke keranjang.");
     }
 
+    public function updateCart(Request $request, Melon $melon): RedirectResponse
+    {
+        $cart = $request->session()->get('cart', []);
+
+        if (! is_array($cart) || ! array_key_exists($melon->id, $cart)) {
+            return back()->withErrors(['cart' => 'Produk ini tidak ada di keranjang.']);
+        }
+
+        if ($melon->stok_kg < 1) {
+            return back()->withErrors(['quantity' => 'Stok produk ini sudah tidak tersedia.']);
+        }
+
+        $data = $request->validate([
+            'quantity' => ['required', 'integer', 'min:1', 'max:'.$melon->stok_kg],
+        ]);
+
+        $cart[$melon->id] = $data['quantity'];
+        $request->session()->put('cart', $cart);
+
+        return redirect()
+            ->route('cart.index')
+            ->with('status', 'Jumlah pesanan berhasil diperbarui.');
+    }
+
+    public function removeFromCart(Request $request, Melon $melon): RedirectResponse
+    {
+        $cart = $request->session()->get('cart', []);
+
+        if (is_array($cart)) {
+            unset($cart[$melon->id]);
+            $request->session()->put('cart', $cart);
+        }
+
+        return redirect()
+            ->route('cart.index')
+            ->with('status', "{$melon->nama} dihapus dari keranjang.");
+    }
+
     public function cart(Request $request): View
     {
         $cart = $request->session()->get('cart', []);
+        $cart = is_array($cart) ? $cart : [];
         $items = Melon::query()
             ->whereIn('id', array_keys($cart))
             ->get()
@@ -110,11 +150,13 @@ class KatalogController extends Controller
                 'melon' => $melon,
                 'quantity' => (int) $cart[$melon->id],
                 'subtotal' => $melon->harga * (int) $cart[$melon->id],
+                'sku' => sprintf('MG-%04d', $melon->id),
             ]);
 
         return view('katalog.cart', [
             'items' => $items,
             'total' => $items->sum('subtotal'),
+            'totalWeight' => $items->sum('quantity'),
         ]);
     }
 
