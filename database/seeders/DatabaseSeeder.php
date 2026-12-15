@@ -20,6 +20,8 @@ class DatabaseSeeder extends Seeder
         ]);
 
         $this->call(MelonSeeder::class);
+        $this->call(StockMutationSeeder::class);
+        $this->call(OrderSeeder::class);
         $this->call(MelonCommentSeeder::class);
     }
 }
