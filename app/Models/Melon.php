@@ -10,7 +10,6 @@ class Melon extends Model
     protected $fillable = [
         'nama',
         'jenis',
-        'harga_per_kg',
         'harga',
         'stok_kg',
         'greenhouse',
@@ -29,7 +28,6 @@ class Melon extends Model
 
     protected $casts = [
         'jadwal_panen' => 'date',
-        'harga_per_kg' => 'integer',
         'harga' => 'integer',
         'stok_kg' => 'integer',
         'brix' => 'decimal:1',
@@ -45,6 +43,11 @@ class Melon extends Model
         $path = $this->attributes['detail_image_url'] ?? null;
 
         return $path ? asset($this->imagePath($path)) : null;
+    }
+
+    public function getHargaPerKgAttribute(): int
+    {
+        return (int) ($this->attributes['harga'] ?? 0);
     }
 
     public function comments(): HasMany
