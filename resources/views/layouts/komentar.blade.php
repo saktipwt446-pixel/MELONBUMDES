@@ -23,7 +23,7 @@
         </div>
 
         <nav class="menu" aria-label="Navigasi admin">
-            <a href="{{ route('admin.produk.index') }}">
+            <a href="{{ route('admin.ringkasan') }}">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <rect width="7" height="7" x="3" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="14" rx="1.5"/><rect width="7" height="7" x="3" y="14" rx="1.5"/>
                 </svg>

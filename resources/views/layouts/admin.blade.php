@@ -34,7 +34,7 @@
                 <div class="@if (request()->routeIs('admin.produk.*', 'admin.products.*')) admin-produk-divider @else admin-divider my-4 border-top @endif" aria-hidden="true"></div>
 
                 <nav class="@if (request()->routeIs('admin.produk.*', 'admin.products.*')) admin-produk-nav @else d-flex flex-column gap-1 @endif" aria-label="Navigasi admin">
-                    <a class="@if (request()->routeIs('admin.produk.*', 'admin.products.*')) admin-produk-nav-link @else admin-layout-nav-link d-flex align-items-center gap-3 rounded-3 px-3 py-2 small fw-medium text-white-75 text-decoration-none transition-color @endif" href="{{ route('admin.produk.index') }}">
+                    <a class="@if (request()->routeIs('admin.produk.*', 'admin.products.*')) admin-produk-nav-link @else admin-layout-nav-link d-flex align-items-center gap-3 rounded-3 px-3 py-2 small fw-medium text-white-75 text-decoration-none transition-color @endif" href="{{ route('admin.ringkasan') }}">
                         <svg class="@if (request()->routeIs('admin.produk.*', 'admin.products.*')) admin-produk-nav-icon @else admin-layout-nav-icon flex-shrink-0 @endif" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <rect width="7" height="7" x="3" y="3" rx="1.5"/>
                             <rect width="7" height="7" x="14" y="3" rx="1.5"/>
