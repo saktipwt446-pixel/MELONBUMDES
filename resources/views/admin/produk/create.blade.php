@@ -101,15 +101,9 @@
                     </label>
                     <label class="produk-field" for="kualitas">
                         Kualitas
-                         Status Panen
-                    <select class="produk-control" id="kualitas" name="kualitas" required> type="text" value="{{ old('kualitas') }}" placeholder="Contoh: Grade A" required>
-                        @foreach (['Panen Aktif', 'Stok Siap', 'Jadwal Mendatang'] as $kualitas)
-                            <option value="{{ $kualitas }}" @selected(old(' Kualitas, 'Panen Aktif') === $status)>{{ $status }}</option>
-                        @endforeach
-                    </select>
-
-
-                    @error('kualitas')
+                        <input class="produk-control" id="kualitas" name="kualitas" type="text" value="{{ old('kualitas') }}" placeholder="Contoh: Grade A" required>
+                        @error('kualitas')
+                            <span class="produk-field-error">{{ $message }}</span>
                         @enderror
                     </label>
                 </div>
@@ -146,4 +140,4 @@
             </div>
         </form>
     </div>
-    @endif
+@endsection
