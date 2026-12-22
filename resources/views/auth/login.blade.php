@@ -26,27 +26,17 @@
                 <p class="auth-description">Kelola pesanan panen melon atau lanjutkan belanja hasil panen.</p>
 
                 @if (session('status'))
-                    <div class="auth-alert auth-alert-success" role="status">
-                        {{ session('status') }}
-                    </div>
+                    <div class="auth-alert auth-alert-success" role="status">{{ session('status') }}</div>
                 @endif
-
-                @if (session('error'))
-                    <div class="auth-alert auth-alert-error" role="alert">
-                        {{ session('error') }}
-                    </div>
+                @if ($errors->any())
+                    <div class="auth-alert auth-alert-error" role="alert">{{ $errors->first() }}</div>
                 @endif
 
                 <form action="{{ route('login.process') }}" method="POST">
                     @csrf
-
                     <div class="auth-field">
                         <label for="email">Email</label>
                         <div class="auth-input-wrap">
-                            <svg class="auth-input-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                                <rect x="3.5" y="5.5" width="17" height="13" rx="2" stroke="currentColor" stroke-width="1.7"/>
-                                <path d="m4.5 7 7.5 5.5L19.5 7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-                            </svg>
                             <input
                                 type="email"
                                 id="email"
@@ -64,16 +54,8 @@
                     </div>
 
                     <div class="auth-field">
-                        <div class="auth-label-row">
-                            <label for="password">Kata Sandi</label>
-                            <a class="auth-forgot-link" href="#">Lupa kata sandi?</a>
-                        </div>
+                        <label for="password">Kata Sandi</label>
                         <div class="auth-input-wrap">
-                            <svg class="auth-input-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                                <rect x="5" y="10" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.7"/>
-                                <path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-                                <circle cx="12" cy="15" r="1" fill="currentColor"/>
-                            </svg>
                             <input
                                 type="password"
                                 id="password"
@@ -88,6 +70,10 @@
                             <p class="auth-error" id="password-error">{{ $message }}</p>
                         @enderror
                     </div>
+
+                    <label class="auth-field">
+                        <span><input type="checkbox" name="remember" value="1" @checked(old('remember'))> Ingat saya</span>
+                    </label>
 
                     <button class="auth-submit" type="submit">Masuk Sekarang</button>
                 </form>

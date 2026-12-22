@@ -30,7 +30,7 @@ class OrderSeeder extends Seeder
                 'delivery_method' => 'pickup',
                 'shipping_cost' => 0,
                 'status' => 'confirmed',
-                'order_date' => '2026-12-06',
+                'order_date' => '2026-12-04',
             ],
             [
                 'customer_name' => 'Wahyu',

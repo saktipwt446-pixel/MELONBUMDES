@@ -18,7 +18,7 @@ class ReportTest extends TestCase
 
         $this->get(route('reports.index'))
             ->assertOk()
-            ->assertSee('Laporan Penjualan &amp; Panen Melon')
+            ->assertSee('Laporan Penjualan &amp; Panen Melon', false)
             ->assertSee('Dari Tanggal')
             ->assertSee('Sampai Tanggal')
             ->assertSee('Cetak')

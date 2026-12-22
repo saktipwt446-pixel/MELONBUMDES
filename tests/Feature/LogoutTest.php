@@ -10,11 +10,11 @@ class LogoutTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_logout_ends_the_authenticated_session_and_redirects_to_the_store(): void
+    public function test_admin_logout_ends_the_authenticated_session_and_redirects_to_login(): void
     {
         $this->actingAs(User::factory()->create())
-            ->post(route('logout'))
-            ->assertRedirect(route('katalog.index'));
+            ->post(route('admin.logout'))
+            ->assertRedirect(route('login'));
 
         $this->assertGuest();
     }

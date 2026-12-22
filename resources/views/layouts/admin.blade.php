@@ -17,14 +17,15 @@
     @endif
     @yield('head')
 </head>
-@php($isProductPage = request()->routeIs('admin.produk.*', 'admin.products.*'))
-@php($isDashboardPage = request()->routeIs('admin') || request()->is('admin'))
-@php($isRingkasanPage = request()->routeIs('admin.ringkasan'))
-@php($isStockPage = request()->routeIs('admin.stok.*'))
-@php($isOrderPage = request()->routeIs('orders.*'))
-@php($isCommentPage = request()->routeIs('admin.comments.*'))
-@php($isModerationPage = request()->routeIs('admin.komentar*'))
-@php($isReportPage = request()->routeIs('reports.*'))
+@php($path = trim(request()->path(), '/'))
+@php($isProductPage = request()->routeIs('admin.produk.*', 'admin.products.*') || str_starts_with($path, 'admin/produk') || str_starts_with($path, 'admin/products'))
+@php($isDashboardPage = request()->routeIs('admin') || $path === 'admin')
+@php($isRingkasanPage = request()->routeIs('admin.ringkasan') || $path === 'admin/ringkasan')
+@php($isStockPage = request()->routeIs('admin.stok.*') || str_starts_with($path, 'admin/stok'))
+@php($isOrderPage = request()->routeIs('orders.*') || str_starts_with($path, 'admin/orders'))
+@php($isCommentPage = request()->routeIs('admin.comments.*') || str_starts_with($path, 'admin/comments'))
+@php($isModerationPage = request()->routeIs('admin.komentar*') || str_starts_with($path, 'admin/komentar'))
+@php($isReportPage = request()->routeIs('reports.*') || str_starts_with($path, 'admin/reports'))
 <body class="@if ($isProductPage) admin-produk-page @else min-h-screen bg-page font-sans text-copy @endif">
     <div class="@if ($isProductPage) admin-produk-shell @else min-h-screen md:flex @endif">
         <aside class="@if ($isProductPage) admin-produk-sidebar @else relative z-50 flex min-h-screen w-full shrink-0 flex-col justify-between bg-[#244B24] px-4 py-6 text-white md:w-64 @endif">
@@ -43,7 +44,7 @@
 
                 <nav aria-label="Navigasi admin">
                     <div class="@if ($isProductPage) admin-produk-nav @else space-y-1.5 @endif">
-                    <a class="@if ($isProductPage) admin-produk-nav-link @else flex items-center gap-3 rounded-xl px-4 py-3 font-sans text-[13px] transition-colors @endif @if ($isDashboardPage) @if ($isProductPage) admin-produk-nav-link-active @else bg-[#496B48] font-semibold text-white @endif @else @if (! $isProductPage) font-medium text-white/85 hover:bg-white/10 hover:text-white @endif @endif" href="{{ route('admin') }}" @if ($isDashboardPage) aria-current="page" @endif>
+                        <a class="@if ($isProductPage) admin-produk-nav-link @else flex items-center gap-3 rounded-xl px-4 py-3 font-sans text-[13px] transition-colors @endif @if ($isDashboardPage) @if ($isProductPage) admin-produk-nav-link-active @else bg-[#496B48] font-semibold text-white @endif @else @if (! $isProductPage) font-medium text-white/85 hover:bg-white/10 hover:text-white @endif @endif" href="{{ route('admin') }}" @if ($isDashboardPage) aria-current="page" @endif>
                         <svg class="@if ($isProductPage) admin-produk-nav-icon @else h-[18px] w-[18px] shrink-0 @endif" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <rect width="7" height="7" x="3" y="3" rx="1.5"/>
                             <rect width="7" height="7" x="14" y="3" rx="1.5"/>

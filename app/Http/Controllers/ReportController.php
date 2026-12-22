@@ -172,7 +172,8 @@ class ReportController extends Controller
         return DB::table('orders')
             ->select($columns)
             ->where('status', 'completed')
-            ->whereBetween('order_date', [$startDate, $endDate])
+            ->whereDate('order_date', '>=', $startDate)
+            ->whereDate('order_date', '<=', $endDate)
             ->orderBy('order_date')
             ->get();
     }

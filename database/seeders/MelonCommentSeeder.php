@@ -11,7 +11,9 @@ class MelonCommentSeeder extends Seeder
 {
     public function run(): void
     {
-        $golden = Melon::query()->where('nama', 'Melon Golden Aroma')->first();
+        $melons = Melon::query()
+            ->whereIn('nama', ['Melon Golden Aroma', 'Melon Honey Globe'])
+            ->get();
         $comments = [
             ['Naufal Azfa Rais Pandia', '2026-12-10', 'Melonnya sangat manis dan segar, beneran baru dipanen dari greenhouse. Tekstur dagingnya renyah.'],
             ['Widyan Faiz Rabbani', '2026-12-08', 'Kualitas Grade A memang terbukti. Manisnya pas dan aromanya harum.'],
@@ -19,19 +21,21 @@ class MelonCommentSeeder extends Seeder
             ['Febiola Azka Putri Chesa Dila', '2026-12-02', 'Buahnya segar, pelayanan ramah, recommended.'],
         ];
 
-        if (! $golden) {
+        if ($melons->isEmpty()) {
             return;
         }
 
-        foreach ($comments as [$author, $date, $body]) {
-            Komentar::query()->firstOrCreate(
-                ['melon_id' => $golden->id, 'author_name' => $author, 'body' => $body],
-                [
-                    'commented_at' => Carbon::parse($date.' 12:00:00'),
-                    'status' => 'tampil',
-                    'reply' => null,
-                ],
-            );
+        foreach ($melons as $melon) {
+            foreach ($comments as [$author, $date, $body]) {
+                Komentar::query()->firstOrCreate(
+                    ['melon_id' => $melon->id, 'author_name' => $author, 'body' => $body],
+                    [
+                        'commented_at' => Carbon::parse($date.' 12:00:00'),
+                        'status' => 'tampil',
+                        'reply' => null,
+                    ],
+                );
+            }
         }
     }
 }
