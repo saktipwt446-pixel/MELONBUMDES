@@ -38,6 +38,8 @@ svg{flex:none}
 .transactions-header{display:flex;height:70px;align-items:center;justify-content:space-between;gap:16px;padding:0 24px}
 .transactions-header h2{color:#111}
 .view-all{flex:none;color:#1B4332;font-size:12px;font-weight:600}
+a.view-all{display:inline-flex;align-items:center;color:#1B4332;font-size:12px;font-weight:600;text-decoration:none;cursor:pointer}
+a.view-all:hover,a.view-all:focus-visible{text-decoration:underline;color:#111}
 .table-wrapper{width:100%;overflow-x:auto}
 table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left}
 thead{height:40px;background:#F4F5F2;color:#4B5563}

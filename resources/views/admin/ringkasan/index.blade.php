@@ -123,7 +123,7 @@
             <section class="transactions-card" aria-labelledby="transactions-title">
                 <header class="transactions-header">
                     <h2 id="transactions-title">Transaksi Terbaru</h2>
-                    <span class="view-all" aria-disabled="true">Lihat Semua</span>
+                    <a href="{{ route('admin.komentar') }}" class="view-all">Lihat Semua</a>
                 </header>
                 <div class="table-wrapper">
                     <table>
