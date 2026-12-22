@@ -48,9 +48,11 @@
             @endforeach
         </div>
 
-        <form method="GET" action="{{ route('admin.komentar') }}">
-            <input type="hidden" name="status" value="{{ $activeStatus === 'semua' ? '' : $activeStatus }}">
-            <select name="melon" aria-label="Jenis melon">
+        <form id="commentFilterForm" method="GET" action="{{ route('admin.komentar') }}">
+            @if ($activeStatus !== 'semua')
+                <input type="hidden" name="status" value="{{ $activeStatus }}">
+            @endif
+            <select name="melon" aria-label="Jenis melon" onchange="this.form.submit()">
                 <option value="" @selected($selectedMelon === null)>Semua Jenis Melon</option>
                 @foreach ($melons as $melon)
                     <option value="{{ $melon->id }}" @selected((string) $selectedMelon === (string) $melon->id)>{{ $melon->nama }}</option>
